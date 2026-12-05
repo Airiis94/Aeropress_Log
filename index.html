@@ -274,6 +274,9 @@ const DEF={v:2,roast:'mitteldunkel',trials:[],profiles:{
  mittel:{recipes:mk('m',{tt:'90–92',tc:'65–75',tz:'1:45',bl:25,bz:'1:15',et:'90–92',ec:'40–50',ez:'1:00',n1:'Ausgewogener Startpunkt. Von hier aus in 5-Klick-Schritten justieren.',n2:'Schnell und rund.',n3:'Kräftig, gute Basis für Cappuccino.'})},
  mitteldunkel:{recipes:structuredClone(OLD)},
  dunkel:{recipes:mk('d',{tt:'82–85',tc:'75–85',tz:'1:15',bl:15,bz:'0:50',et:'85–88',ec:'45–55',ez:'0:50',n1:'Dunkle Röstungen extrahieren schnell. Ist es bitter, zuerst kühler brühen, dann gröber mahlen.',n2:'Kurz halten, sonst wird es aschig.',n3:'Gröber und kürzer als bei helleren Röstungen, sonst wird es kratzig.'})}}};
+/* Zusätzliche Grundrezepte, die auch in bestehende Daten einmalig eingefügt werden */
+const EXTRA=[
+ {roast:'dunkel',r:{id:'x-dunkelhot',name:'Dunkel & Hot (30 s)',coffee:16,water:192,temp:'96',clicks:'90–100',time:'0:30',method:'Standard',fill:'zwischen (3) und (4), nach Waage',milk:'Schwarz oder 20–40 ml warme Milch',steps:['Papierfilter mit heißem Wasser spülen, AeroPress und Tasse vorwärmen.','16 g Kaffee mittel-grob mahlen und einfüllen.','192 g Wasser mit 96 °C zügig aufgießen, ~10 s kräftig umrühren, Kolben aufsetzen.','Bei 0:30 langsam pressen (~20–30 s). Stopp, sobald es zischt.'],note:'Heiß, aber nur 30 s und grob gemahlen: Die kurze Kontaktzeit hält die Bitterkeit trotz dunkler Röstung im Zaum. Dünn → etwas feiner, bitter → gröber oder kürzer.'}}];
 const LK='aeropress-logbuch-v1',$=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -292,6 +295,8 @@ function mig(d){
   if(!d.profiles[d.roast])d.roast='mitteldunkel';
   if(!d.sel||typeof d.sel!=='object')d.sel={};
   if(!d.draft||typeof d.draft!=='object')d.draft={};
+  if(!Array.isArray(d.seeded))d.seeded=[];
+  for(const x of EXTRA)if(!d.seeded.includes(x.r.id)){const rs=d.profiles[x.roast].recipes;if(!rs.some(r=>r.id===x.r.id))rs.push(structuredClone(x.r));d.seeded.push(x.r.id)}
   d.v=2;return d}
 const P=()=>S.profiles[S.roast],R=()=>P().recipes;
 try{const l=JSON.parse(localStorage.getItem(LK));if(valid(l))S=mig(l)}catch(e){}
