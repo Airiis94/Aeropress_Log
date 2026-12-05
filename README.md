@@ -10,7 +10,7 @@ Progressive Web App (PWA) für Grundrezepte und Brühversuche mit der AeroPress 
 3. Die App erscheint mit eigenem Icon im App-Drawer und läuft ohne Browserleiste, auch offline.
 
 ## Bedienung
-- Röstgrad und Grundrezept oben wählen – die Anleitung bleibt immer sichtbar.
+- Oben das Grundrezept wählen – die Anleitung bleibt immer sichtbar. Den Röstgrad der Bohnen wechselst du selten über den Knopf rechts oben.
 - Auf einen Wert tippen (Kaffee, Wasser, Temperatur, Mahlgrad, Kontaktzeit, Methode, Milch), um ihn nur für diesen Versuch zu ändern.
   Geänderte Werte werden orange markiert und auch in den Schritten ersetzt; alles andere bleibt Standard.
 - Stoppuhr, Bewertung und Notiz direkt darunter, dann „Versuch speichern“. In der Versuchsliste steht genau, was vom Grundrezept abwich.

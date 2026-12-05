@@ -36,18 +36,20 @@ label{display:block;font-size:13px;color:var(--mut);font-weight:500}label>input,
 
 <style>
 header{background:var(--band);color:var(--bandink)}
-header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
-header h1{font-size:clamp(32px,5vw,48px);font-weight:800}
-header p{margin:6px 0 0;color:#cdbdb2;max-width:60ch}
+header.band{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:10px}
+header .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between}
+header h1{font-size:20px;font-weight:800;white-space:nowrap}
+.hr{display:flex;gap:10px;align-items:center}
+.rbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid #5a4234;background:#3a271d;color:#f6ede6;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.rbtn i{width:12px;height:16px;border-radius:50%/45%;display:inline-block}
+@media(max-width:600px){#stat{display:none}}
 .status{font-size:13px;color:#cdbdb2;display:flex;gap:8px;align-items:center}
 .dot{width:9px;height:9px;border-radius:50%;background:#8a7a70}.dot.ok{background:#6cc070}.dot.loc{background:#e0a33c}
 </style>
 <header class="band"><div class="wrap">
-  <div>
-    <h1>AeroPress Logbuch</h1>
-    <p>Grundrezepte nach Röstgrad für KINGrinder K6 – und jeder Versuch daneben notiert.</p>
-  </div>
-  <div class="status"><span class="dot" id="dot"></span><span id="stat">Lädt …</span></div>
+  <h1>AeroPress</h1>
+  <div class="hr"><button type="button" class="rbtn" id="rBtn" aria-haspopup="dialog"></button>
+  <div class="status" title="Speicherstatus"><span class="dot" id="dot"></span><span id="stat">Lädt …</span></div></div>
 </div></header>
 
 <style>
@@ -106,10 +108,38 @@ button.row.mod{border-color:var(--acc);background:var(--accbg)}
 .swb .btn:disabled{opacity:.4}
 .sw .hint{grid-column:1/-1;margin:0;color:#b3a49a}
 @media(max-width:600px){.roast{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{grid-template-columns:minmax(0,1fr)}.swb{grid-template-columns:repeat(4,minmax(0,1fr))}.swb .btn{padding:0 6px;font-size:14px}}
+.daily.band{padding-top:12px}
+.daily .chips{margin-bottom:8px}.daily .chips button{min-height:40px;padding:0 14px;font-size:14px}
+.brew{gap:10px;padding:14px}
+.bh h3{font-size:22px}.ratio{font-size:14px}
+.modinfo{font-size:13px;gap:4px 12px}.modinfo .lnk{font-size:13px;padding:2px 0}
+.tiles{gap:6px}
+.tile{min-height:0;padding:8px 10px;border-radius:10px;gap:0}
+.tile b{font-size:21px}.tile.txt b{font-size:14px;line-height:1.2}
+.tile span{font-size:12px}.tile s{font-size:11px}
+.tile::after{top:5px;right:7px;font-size:11px}
+.info2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px}
+.row{font-size:14px;padding:6px 10px;line-height:1.35;flex-direction:column;gap:0}
+.row>span:first-child{font-size:11px}
+button.row{padding-right:24px}button.row::after{top:5px;right:7px;font-size:11px}
+.steps{font-size:15px;padding-left:20px;line-height:1.45}.steps li{margin-bottom:3px}
+.rnote{font-size:13px}
+.sw{padding:10px 12px;gap:8px 14px;border-radius:12px}
+.swt{font-size:clamp(36px,9vw,52px)}.swp{margin-top:2px;font-size:13px}.swbar{margin-top:6px}
+.swb .btn{min-height:44px}
+.sw .hint{font-size:12px}.sw .hint:empty{display:none}
+.rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.rates label{display:flex;flex-direction:column;font-size:12px}
+.rate{gap:4px;margin-top:2px}.rate button{width:auto;flex:1 1 0;height:38px;min-width:0;border-radius:8px}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.notes textarea{min-height:42px;resize:none;overflow:hidden;font-size:15px;padding:6px 8px}
+.savebar{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;align-items:end}
+.savebar .btn{min-height:46px}.savebar input{min-height:46px}
+.racts{padding-top:8px;gap:4px 16px}.racts .btn{border:0;background:none;padding:0;min-height:32px;color:var(--mut);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.info2{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.tile b{font-size:18px}}
 </style>
-<section class="band"><div class="wrap">
-  <div class="roast" id="roast" role="radiogroup" aria-label="Röstgrad"></div>
-  <p class="rinfo" id="rInfo"></p>
+<section class="band daily"><div class="wrap">
   <div class="chips" id="recChips" role="tablist" aria-label="Grundrezept"></div>
   <div class="brew" id="brew"></div>
 </div></section>
@@ -185,6 +215,14 @@ dialog.sheet{width:min(520px,100vw);max-width:100vw}
 .opts button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
 .opts button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
+<dialog id="rd" class="sheet"><form method="dialog">
+  <h3>Röstgrad der Bohnen</h3>
+  <div class="roast" id="roast" role="radiogroup" aria-label="Röstgrad"></div>
+  <p class="rinfo" id="rInfo"></p>
+  <p class="hint" style="margin:0">Liegt dein Kaffee dazwischen: nähere Stufe wählen und nur die Temperatur in 2-°C-Schritten anpassen. Jeder Röstgrad hat eigene Grundrezepte.</p>
+  <div class="fa"><button class="btn" value="cancel">Schließen</button></div>
+</form></dialog>
+
 <dialog id="ed" class="sheet"><form method="dialog" id="edf">
   <h3 id="edT"></h3>
   <p class="stdv" id="edStd"></p>
@@ -304,11 +342,10 @@ function renderBrew(){
   const d=D(),nm=KEYS.filter(isMod).length;
   const milkMod=isMod('milk'),milkV=d.mods.milk;
   el.innerHTML=`
-  <div class="bh"><h3>${esc(r.name)}</h3><span class="ratio">${ratio(+firstNum(eff(r,'coffee')),+firstNum(eff(r,'water')))?'Verhältnis '+ratio(+firstNum(eff(r,'coffee')),+firstNum(eff(r,'water'))):''}</span></div>
-  <div class="modinfo">${nm?`<span><b>${nm} ${nm===1?'Änderung':'Änderungen'}</b> gegenüber dem Grundrezept</span><button type="button" class="lnk" id="resetMods">Alles auf Standard</button>`:'<span>Tippe auf einen Wert, um ihn für diesen Versuch zu ändern.</span>'}</div>
+  <div class="modinfo"><span class="ratio">${ratio(+firstNum(eff(r,'coffee')),+firstNum(eff(r,'water')))?'Verhältnis '+ratio(+firstNum(eff(r,'coffee')),+firstNum(eff(r,'water'))):''}</span>${nm?`<span><b>${nm} ${nm===1?'Änderung':'Änderungen'}</b></span><button type="button" class="lnk" id="resetMods">Alles auf Standard</button>`:'<span>Wert antippen zum Ändern</span>'}</div>
   <div class="tiles">${tile(r,'coffee')}${tile(r,'water')}${tile(r,'temp')}${tile(r,'clicks')}${tile(r,'time')}${tile(r,'method','txt')}</div>
-  ${r.fill?`<div class="row"><span>Füllstand</span> ${esc(r.fill)}</div>`:''}
-  <button type="button" class="row ${milkMod?'mod':''}" data-ed="milk"><span>Milch</span> ${milkMod?`<b>${esc(F.milk.show(milkV))}</b>`:esc(r.milk||'Tippen, um Milch einzutragen')}</button>
+  <div class="info2">${r.fill?`<div class="row"><span>Füllstand</span> ${esc(r.fill)}</div>`:''}
+  <button type="button" class="row ${milkMod?'mod':''}" data-ed="milk"><span>Milch</span> ${milkMod?`<b>${esc(F.milk.show(milkV))}</b>`:esc(r.milk||'Tippen, um Milch einzutragen')}</button></div>
   ${r.steps&&r.steps.length?`<ol class="steps">${r.steps.map(s=>`<li>${stepHTML(s,r)}</li>`).join('')}</ol>`:''}
   ${r.note?`<p class="rnote">${esc(r.note)}</p>`:''}
   <div class="sw" id="sw">
@@ -321,21 +358,21 @@ function renderBrew(){
     </div>
     <p class="hint" id="swInfo"></p>
   </div>
-  <p class="sub">Bewertung</p>
-  <div class="fr">
+  <div class="rates">
     <label>Gesamt (1–5)<div class="rate" data-k="taste"></div></label>
     <label>Bitterkeit<div class="rate" data-k="bitter"></div></label>
     <label>Säure<div class="rate" data-k="sour"></div></label>
     <label>Körper<div class="rate" data-k="body"></div></label>
   </div>
-  <div class="fr" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">
-    <label>Geschmack / Notiz<textarea rows="2" id="tNote">${esc(d.note)}</textarea></label>
-    <label>Nächste Änderung<textarea rows="2" id="tNext" placeholder="z. B. 5 Klicks gröber">${esc(d.next)}</textarea></label>
+  <div class="notes">
+    <label>Geschmack / Notiz<textarea rows="1" id="tNote">${esc(d.note)}</textarea></label>
+    <label>Nächste Änderung<textarea rows="1" id="tNext" placeholder="z. B. 5 Klicks gröber">${esc(d.next)}</textarea></label>
   </div>
-  <div class="fa"><button class="btn pri" type="button" id="tSave">Versuch speichern</button><label style="flex:0 1 170px">Datum<input type="date" id="tDate" value="${esc(d.date||today())}"></label></div>
+  <div class="savebar"><button class="btn pri" type="button" id="tSave">Versuch speichern</button><label>Datum<input type="date" id="tDate" value="${esc(d.date||today())}"></label></div>
   <div class="racts"><button class="btn sm" data-edit="${esc(r.id)}">Grundrezept bearbeiten</button><button class="btn sm" data-dup="${esc(r.id)}">Duplizieren</button><button class="btn sm" data-del="${esc(r.id)}">Löschen</button></div>`;
-  rateUI();swBtns();swDraw();
+  rateUI();swBtns();swDraw();el.querySelectorAll('textarea').forEach(grow);
 }
+function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}
 
 function renderChips(){const c=cur();
   $('#recChips').innerHTML=R().map(r=>`<button type="button" role="tab" aria-selected="${c&&r.id===c.id}" class="${c&&r.id===c.id?'on':''}" data-sel="${esc(r.id)}">${esc(r.name)}${S.draft[r.id]&&Object.keys(S.draft[r.id].mods||{}).length?' •':''}</button>`).join('')+'<button type="button" class="add" id="addRec">+ Neues Rezept</button>'}
@@ -364,8 +401,9 @@ function renderTrials(){
 }
 function renderRoast(){const c=ROASTS.find(r=>r.k===S.roast);
   $('#roast').innerHTML=ROASTS.map(r=>`<button type="button" role="radio" aria-checked="${r.k===S.roast}" data-roast="${r.k}" class="${r.k===S.roast?'on':''}"><i style="background:${r.c}"></i><b>${r.n}</b><span>Röstgrad ${r.sc}</span></button>`).join('');
-  $('#rInfo').textContent=c.d}
-function setRoast(k){if(!S.profiles[k]||k===S.roast)return;if(sw.state==='run'||sw.state==='press')return;S.roast=k;swReset(true);save();render()}
+  $('#rInfo').textContent=c.d;$('#rBtn').innerHTML=`<i style="background:${c.c}"></i>${c.n} <span aria-hidden="true">▾</span>`;$('#rBtn').setAttribute('aria-label','Röstgrad: '+c.n+' – ändern')}
+$('#rBtn').addEventListener('click',()=>$('#rd').showModal());
+function setRoast(k){if(!S.profiles[k]||k===S.roast)return;if(sw.state==='run'||sw.state==='press')return;S.roast=k;swReset(true);save();render();if($('#rd').open)$('#rd').close()}
 $('#roast').addEventListener('click',e=>{const b=e.target.closest('[data-roast]');if(b)setRoast(b.dataset.roast)});
 $('#roast').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=ROASTS.findIndex(r=>r.k===S.roast),n=ROASTS[(i+(e.key==='ArrowRight'?1:ROASTS.length-1))%ROASTS.length];setRoast(n.k);$('#roast [data-roast="'+n.k+'"]').focus()});
 function render(){renderRoast();renderChips();renderBrew();renderFilter();renderTrials()}
@@ -419,7 +457,7 @@ $('#brew').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(d.del){if(d.arm!=='1'){d.arm='1';b.textContent='Sicher?';setTimeout(()=>{if(b.isConnected){d.arm='';b.textContent='Löschen'}},2500);return}
     delete S.draft[d.del];P().recipes=R().filter(x=>x.id!==d.del);save();render()}
 });
-$('#brew').addEventListener('input',e=>{const d=D();if(e.target.id==='tNote')d.note=e.target.value;else if(e.target.id==='tNext')d.next=e.target.value;else if(e.target.id==='tDate')d.date=e.target.value;else return;
+$('#brew').addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')grow(e.target);const d=D();if(e.target.id==='tNote')d.note=e.target.value;else if(e.target.id==='tNext')d.next=e.target.value;else if(e.target.id==='tDate')d.date=e.target.value;else return;
   try{localStorage.setItem(LK,JSON.stringify(S))}catch(x){}clearTimeout(save.t);save.t=setTimeout(save,800)});
 
 function saveTrial(){const r=cur();if(!r)return;const d=D(),mods=KEYS.filter(isMod);
@@ -479,7 +517,7 @@ function swDraw(){
   $('#swPh').textContent=sw.state==='press'?ph+' '+((ms-sw.pressAt)/1000).toFixed(0)+' s':ph;
   $('#swBar').style.width=goal?Math.min(100,(sw.state==='press'||sw.state==='done'?sw.pressAt:ms)/goal*100)+'%':'0';
   $('#sw').classList.toggle('alarm',sw.alarmed);
-  $('#swInfo').textContent=sw.state==='done'?`Kontaktzeit ${meas.time} · Pressen ${meas.press} s – wird mit dem Versuch gespeichert.`:'Start beim ersten Aufgießen. Bei Erreichen der Kontaktzeit vibriert das Handy, „Pressen“ und „Fertig“ messen die echten Zeiten.';
+  $('#swInfo').textContent=sw.state==='done'?`Kontaktzeit ${meas.time} · Pressen ${meas.press} s – wird mit dem Versuch gespeichert.`:sw.state==='idle'?'Start beim ersten Aufgießen · vibriert bei Kontaktzeit':'';
   if(sw.state==='run'&&goal&&ms>=goal&&!sw.alarmed){sw.alarmed=true;$('#sw').classList.add('alarm');try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}beep()}
   if(sw.state==='run'||sw.state==='press')raf=requestAnimationFrame(swDraw);
 }
