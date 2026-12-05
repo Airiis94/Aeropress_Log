@@ -15,10 +15,10 @@ Progressive Web App (PWA) für Grundrezepte und Brühversuche mit der AeroPress 
   Geänderte Werte werden orange markiert und auch in den Schritten ersetzt; alles andere bleibt Standard.
 - Stoppuhr, Bewertung und Notiz direkt darunter, dann „Versuch speichern“. In der Versuchsliste steht genau, was vom Grundrezept abwich.
 
-- **Wasser mischen:** Unter den Werten steht, wie viel kaltes Leitungswasser zur aufgekochten Menge muss, um die Zieltemperatur
-  zu erreichen (Mischungsrechnung: kalt = Kochmenge × (Kochtemp − Ziel) / (Ziel − Leitungstemp)). Die Leitungstemperatur folgt
-  automatisch dem Monat (Richtwerte Deutschland, 6–18 °C) oder wird selbst festgelegt. Kochmenge & Co. unter „Einstellungen“ ganz unten
-  oder per Tipp auf die Misch-Zeile.
+- **Wasser mischen:** Eine kompakte Zeile unter den Werten zeigt, wie viel kaltes Wasser zur aufgekochten Menge muss –
+  nebeneinander für **Leitung** und **Karaffe** (Zimmertemperatur). Beide folgen automatisch dem Monat (Richtwerte
+  Deutschland: Leitung 6–18 °C, Zimmer 20–24 °C) oder werden fest eingestellt. Formel: kalt = Kochmenge × (Kochtemp − Ziel) / (Ziel − Kalttemp).
+  Einstellungen per Tipp auf die Zeile oder ganz unten.
 
 ## Updates
 - Jeder Push auf `main` wird per GitHub Actions automatisch auf GitHub Pages veröffentlicht.
