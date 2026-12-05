@@ -118,6 +118,12 @@ button.row.mod{border-color:var(--acc);background:var(--accbg)}
 .tile b{font-size:21px}.tile.txt b{font-size:14px;line-height:1.2}
 .tile span{font-size:12px}.tile s{font-size:11px}
 .tile::after{top:5px;right:7px;font-size:11px}
+.mix{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;width:100%;text-align:left;background:var(--accbg);border:1px solid var(--acc);border-radius:10px;padding:8px 30px 8px 10px;cursor:pointer;position:relative}
+.mix::after{content:"⚙";position:absolute;right:9px;top:7px;font-size:13px;color:var(--mut)}
+.mix .mt{grid-row:1/3;font:800 22px/1 Archivo,sans-serif;color:var(--acc)}
+.mix .mm{font-size:15px;line-height:1.3}.mix .mm b{color:var(--acc)}
+.mix .ms{font-size:12px;color:var(--mut)}
+.mix .warn{grid-column:1/-1;font-size:12px;color:var(--acc);font-weight:600}
 .info2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px}
 .row{font-size:14px;padding:6px 10px;line-height:1.35;flex-direction:column;gap:0}
 .row>span:first-child{font-size:11px}
@@ -167,7 +173,7 @@ th{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
 </div></section>
 
 <style>
-.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .box h3{font-size:20px;margin-bottom:10px}
@@ -192,6 +198,10 @@ th{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
     </tbody></table></div>
     <p class="hint">Füllstände gelten für die AeroPress Original in Standard-Position und sind Richtwerte (±15 ml). Einmal mit der Waage nachmessen und im Rezept korrigieren. Invertiert gelten die Ziffern nicht.</p>
     <p class="hint">Immer nur eine Variable pro Versuch ändern. Zuerst Temperatur und Zeit, danach den Mahlgrad.</p>
+  </div>
+  <div class="box"><h3>Einstellungen</h3>
+    <p class="hint" style="margin-top:0">Wasserkocher-Menge, Leitungswasser- und Kochtemperatur für den Misch-Rechner.</p>
+    <div class="fa"><button class="btn sm" id="openSet">Wasser mischen einstellen</button><span class="hint" id="setSum"></span></div>
   </div>
   <div class="box"><h3>Daten sichern</h3>
     <p class="hint" style="margin-top:0">Rezepte und Versuche werden automatisch gespeichert. Zusätzlich kannst du alles als JSON kopieren und später wieder einlesen.</p>
@@ -221,6 +231,22 @@ dialog.sheet{width:min(520px,100vw);max-width:100vw}
   <p class="rinfo" id="rInfo"></p>
   <p class="hint" style="margin:0">Liegt dein Kaffee dazwischen: nähere Stufe wählen und nur die Temperatur in 2-°C-Schritten anpassen. Jeder Röstgrad hat eigene Grundrezepte.</p>
   <div class="fa"><button class="btn" value="cancel">Schließen</button></div>
+</form></dialog>
+
+<dialog id="sd" class="sheet"><form method="dialog" id="sdf">
+  <h3>Wasser mischen</h3>
+  <p class="hint" style="margin:-4px 0 0">Du kochst eine feste Menge auf und kühlst sie mit kaltem Leitungswasser auf die Zieltemperatur herunter. Die App rechnet aus, wie viel kaltes Wasser dazu muss.</p>
+  <label>Kochmenge im Wasserkocher (ml)
+    <div class="stp" style="margin-top:4px"><button type="button" data-sd="kettle" data-d="-10">−10</button><input id="sKettle" inputmode="numeric"><button type="button" data-sd="kettle" data-d="10">+10</button></div></label>
+  <label>Leitungswasser-Temperatur
+    <div class="opts" id="sTapMode" style="margin-top:6px"><button type="button" data-o="auto">Automatisch nach Monat</button><button type="button" data-o="man">Selbst festlegen</button></div></label>
+  <div id="sTapAuto" class="hint"></div>
+  <label id="sTapManL">Leitungswasser (°C)
+    <div class="stp" style="margin-top:4px"><button type="button" data-sd="tap" data-d="-1">−1</button><input id="sTap" inputmode="decimal"><button type="button" data-sd="tap" data-d="1">+1</button></div></label>
+  <label>Temperatur des gekochten Wassers beim Mischen (°C)
+    <div class="stp" style="margin-top:4px"><button type="button" data-sd="boil" data-d="-1">−1</button><input id="sBoil" inputmode="decimal"><button type="button" data-sd="boil" data-d="1">+1</button></div></label>
+  <p class="hint" style="margin:-4px 0 0">100 °C direkt nach dem Abschalten. Wenn du erst später mischt oder in ein kaltes Gefäß umgießt, ist das Wasser schon etwas kühler – dann z. B. 97 °C einstellen.</p>
+  <div class="fa"><button class="btn pri" value="ok">Speichern</button><button class="btn" value="cancel" formnovalidate>Abbrechen</button></div>
 </form></dialog>
 
 <dialog id="ed" class="sheet"><form method="dialog" id="edf">
@@ -299,6 +325,36 @@ function mig(d){
   for(const x of EXTRA)if(!d.seeded.includes(x.r.id)){const rs=d.profiles[x.roast].recipes;if(!rs.some(r=>r.id===x.r.id))rs.push(structuredClone(x.r));d.seeded.push(x.r.id)}
   d.v=2;return d}
 const P=()=>S.profiles[S.roast],R=()=>P().recipes;
+/* Durchschnittliche Leitungswasser-Temperatur in Deutschland je Monat (°C, Richtwerte) */
+const TAP=[7,6,7,9,12,15,17,18,17,14,11,9];
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const SET=()=>{S.settings=Object.assign({kettle:200,tapAuto:true,tap:10,boil:100},S.settings||{});return S.settings};
+const tapT=()=>{const c=SET();return c.tapAuto?TAP[new Date().getMonth()]:+c.tap};
+function mixCalc(target){const c=SET(),Th=+c.boil,Tc=tapT(),Mh=+c.kettle;
+  if(!(target>Tc)||!(Mh>0))return null;
+  if(target>=Th)return{cold:0,total:Mh,Th,Tc,Mh,hot:true};
+  const cold=Mh*(Th-target)/(target-Tc);return{cold,total:Mh+cold,Th,Tc,Mh}}
+function mixHTML(r){const tv=eff(r,'temp'),t=+midNum(tv);if(!t)return'';const m=mixCalc(t),c=SET();if(!m)return'';
+  const water=+firstNum(eff(r,'water'))||0,cold=Math.round(m.cold),total=Math.round(m.total);
+  const need=water>0&&total<water?Math.ceil(water*(t-m.Tc)/(m.Th-m.Tc)/10)*10:0;
+  const range=nums(tv).length>1?' (Mitte von '+esc(tv)+')':'';
+  return `<button type="button" class="mix" id="mixBtn" aria-label="Wasser mischen – Einstellungen"><span class="mt">${t}°</span>
+    <span class="mm">${m.hot?`<b>${m.Mh} ml</b> kochend, <b>kein</b> kaltes Wasser nötig`:`<b>${m.Mh} ml</b> kochend + <b>${cold} ml</b> kaltes Wasser`}</span>
+    <span class="ms">Leitung ~${m.Tc} °C${c.tapAuto?' ('+MON[new Date().getMonth()]+')':''} · ergibt ${total} ml${range}</span>
+    ${need?`<span class="warn">Reicht nicht für ${water} g – mindestens ${need} ml aufkochen</span>`:''}</button>`}
+function setSum(){const c=SET();$('#setSum').textContent=c.kettle+' ml kochen · Leitung '+tapT()+' °C'+(c.tapAuto?' (auto)':'')+' · '+c.boil+' °C'}
+let sdTmp=null;
+function openSet(){sdTmp=structuredClone(SET());$('#sKettle').value=sdTmp.kettle;$('#sTap').value=sdTmp.tap;$('#sBoil').value=sdTmp.boil;sdMode();$('#sd').returnValue='';$('#sd').showModal()}
+function sdMode(){$('#sTapMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.o==='auto')===sdTmp.tapAuto));
+  $('#sTapManL').style.display=sdTmp.tapAuto?'none':'';const m=new Date().getMonth();$('#sTapAuto').hidden=!sdTmp.tapAuto;
+  $('#sTapAuto').textContent='Jetzt im '+MON[m]+': ~'+TAP[m]+' °C. Übers Jahr etwa 6 °C im Februar bis 18 °C im August (Richtwerte für Deutschland, je nach Ort und Leitung ±3 °C).'}
+$('#sd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!sdTmp)return;
+  if(b.dataset.o){sdTmp.tapAuto=b.dataset.o==='auto';sdMode();return}
+  if(b.dataset.sd){const id={kettle:'#sKettle',tap:'#sTap',boil:'#sBoil'}[b.dataset.sd],i=$(id);i.value=String(Math.round(((parseFloat(String(i.value).replace(',','.'))||0)+ +b.dataset.d)*10)/10)}});
+$('#sd').addEventListener('close',()=>{if($('#sd').returnValue!=='ok'||!sdTmp)return;const n=(v,lo,hi,d)=>{v=parseFloat(String(v).replace(',','.'));return isFinite(v)?Math.min(hi,Math.max(lo,v)):d};
+  const c=SET();c.kettle=n($('#sKettle').value,10,2000,200);c.tap=n($('#sTap').value,0,30,10);c.boil=n($('#sBoil').value,60,100,100);c.tapAuto=sdTmp.tapAuto;
+  save();renderBrew();setSum()});
+$('#openSet').addEventListener('click',openSet);
 try{const l=JSON.parse(localStorage.getItem(LK));if(valid(l))S=mig(l)}catch(e){}
 S=mig(S);
 
@@ -349,6 +405,7 @@ function renderBrew(){
   el.innerHTML=`
   <div class="modinfo"><span class="ratio">${ratio(+firstNum(eff(r,'coffee')),+firstNum(eff(r,'water')))?'Verhältnis '+ratio(+firstNum(eff(r,'coffee')),+firstNum(eff(r,'water'))):''}</span>${nm?`<span><b>${nm} ${nm===1?'Änderung':'Änderungen'}</b></span><button type="button" class="lnk" id="resetMods">Alles auf Standard</button>`:'<span>Wert antippen zum Ändern</span>'}</div>
   <div class="tiles">${tile(r,'coffee')}${tile(r,'water')}${tile(r,'temp')}${tile(r,'clicks')}${tile(r,'time')}${tile(r,'method','txt')}</div>
+  ${mixHTML(r)}
   <div class="info2">${r.fill?`<div class="row"><span>Füllstand</span> ${esc(r.fill)}</div>`:''}
   <button type="button" class="row ${milkMod?'mod':''}" data-ed="milk"><span>Milch</span> ${milkMod?`<b>${esc(F.milk.show(milkV))}</b>`:esc(r.milk||'Tippen, um Milch einzutragen')}</button></div>
   ${r.steps&&r.steps.length?`<ol class="steps">${r.steps.map(s=>`<li>${stepHTML(s,r)}</li>`).join('')}</ol>`:''}
@@ -452,6 +509,7 @@ $('#ed').addEventListener('close',()=>{const rv=$('#ed').returnValue,r=cur();if(
 /* Klicks innerhalb der Anleitung */
 $('#brew').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.ed)return openEd(d.ed);
+  if(b.id==='mixBtn')return openSet();
   if(b.id==='resetMods'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Wirklich zurücksetzen?';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='Alles auf Standard'}},2500);return}
     D().mods={};save();renderChips();renderBrew();return}
   if(b.closest('.rate')){const k=b.closest('.rate').dataset.k,n=+b.dataset.n,rt=D().rates;rt[k]=rt[k]===n?0:n;rateUI();save();return}
@@ -554,7 +612,7 @@ $('#imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)re
   try{const d=JSON.parse(await f.text());if(!valid(d))throw 0;S=mig(d);save();render();setStat('Import übernommen','ok')}catch(err){setStat('Datei ist kein gültiges Logbuch','loc')}
   e.target.value=''});
 
-render();
+render();setSum();
 
 if(!IN_ART){
   setStat('Auf diesem Gerät gespeichert','ok');
