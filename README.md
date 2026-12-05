@@ -9,6 +9,12 @@ Progressive Web App (PWA) für Grundrezepte und Brühversuche mit der AeroPress 
 2. Menü **⋮ → „App installieren“** (bzw. „Zum Startbildschirm hinzufügen“).
 3. Die App erscheint mit eigenem Icon im App-Drawer und läuft ohne Browserleiste, auch offline.
 
+## Bedienung
+- Röstgrad und Grundrezept oben wählen – die Anleitung bleibt immer sichtbar.
+- Auf einen Wert tippen (Kaffee, Wasser, Temperatur, Mahlgrad, Kontaktzeit, Methode, Milch), um ihn nur für diesen Versuch zu ändern.
+  Geänderte Werte werden orange markiert und auch in den Schritten ersetzt; alles andere bleibt Standard.
+- Stoppuhr, Bewertung und Notiz direkt darunter, dann „Versuch speichern“. In der Versuchsliste steht genau, was vom Grundrezept abwich.
+
 ## Updates
 - Jeder Push auf `main` wird per GitHub Actions automatisch auf GitHub Pages veröffentlicht.
 - Beim Deploy wird der Commit-Hash in `sw.js` geschrieben. Dadurch erkennt die installierte App die neue Version,

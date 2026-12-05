@@ -53,43 +53,49 @@ header p{margin:6px 0 0;color:#cdbdb2;max-width:60ch}
 <style>
 .sechead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
 .sechead h2{font-size:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
-.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
-.rc h3{font-size:22px}.rc .meth{font-size:13px;color:var(--mut)}
-.kz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.kz div{background:var(--bg);border-radius:10px;padding:8px 10px}
-.kz b{display:block;font:700 22px/1.1 Archivo,sans-serif;white-space:nowrap}.kz span{font-size:12px;color:var(--mut)}
-.rc ol{margin:0;padding-left:20px;font-size:15px}.rc ol li{margin-bottom:4px}
-.rc .fill{font-size:15px;background:var(--bg);border-left:3px solid var(--acc);padding:6px 10px;border-radius:6px}.rc .fill span{font-size:12px;color:var(--mut);margin-right:6px}
-.rc .note{font-size:14px;color:var(--mut);margin:0}
-.rc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-.ratio{font-size:13px;color:var(--acc);font-weight:600}
 .roast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .roast button{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;min-height:60px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
 .roast i{grid-row:1/3;width:22px;height:30px;border-radius:50%/45%;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18)}
 .roast b{font:700 16px/1.15 Archivo,sans-serif}.roast span{font-size:12px;color:var(--mut)}
 .roast button.on{border:2px solid var(--acc);background:var(--accbg)}
-.roast button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.rinfo{margin:10px 0 22px;font-size:15px;color:var(--mut);max-width:80ch}
-.sechead h2 .rn{color:var(--acc)}
-@media(max-width:600px){.roast{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.kz{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="band"><div class="wrap">
-  <div class="sechead"><h2>Grundrezepte <span class="rn" id="rnTitle"></span></h2><button class="btn" id="addRec">+ Neues Rezept</button></div>
-  <div class="roast" id="roast" role="radiogroup" aria-label="Röstgrad"></div>
-  <p class="rinfo" id="rInfo"></p>
-  <div class="grid" id="recs"></div>
-</div></section>
-
-<style>
-.form{background:var(--accbg);border-radius:16px;padding:20px;display:grid;gap:14px}
+.roast button:focus-visible,.chips button:focus-visible,.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rinfo{margin:10px 0 16px;font-size:14px;color:var(--mut);max-width:80ch}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 10px;scrollbar-width:thin}
+.chips button{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;white-space:nowrap}
+.chips button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips button.add{border-style:dashed;color:var(--mut)}
+.brew{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px);display:grid;gap:16px;max-width:820px}
+.bh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.bh h3{font-size:clamp(24px,5vw,30px)}
+.ratio{font-size:15px;color:var(--acc);font-weight:700}
+.modinfo{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--mut)}
+.modinfo b{color:var(--acc)}
+.lnk{background:none;border:0;padding:6px 0;color:var(--acc);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{position:relative;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:84px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.tile b{font:700 26px/1.1 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.txt b{font-size:17px;white-space:normal}
+.tile span{font-size:13px;color:var(--mut)}
+.tile::after{content:"✎";position:absolute;top:8px;right:10px;font-size:13px;color:var(--mut);opacity:.7}
+.tile.mod{border:2px solid var(--acc);background:var(--accbg)}
+.tile.mod b{color:var(--acc)}
+.tile s{font-size:12px;color:var(--mut)}
+.row{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;font-size:15px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--acc);padding:10px 12px;border-radius:8px}
+.row>span:first-child{font-size:12px;color:var(--mut);flex:0 0 auto}
+button.row{cursor:pointer;position:relative;padding-right:30px}
+button.row::after{content:"✎";position:absolute;right:10px;top:10px;font-size:13px;color:var(--mut)}
+button.row.mod{border-color:var(--acc);background:var(--accbg)}
+.steps{margin:0;padding-left:22px;font-size:16px}.steps li{margin-bottom:6px}
+.steps mark{background:var(--accbg);color:var(--acc);font-weight:700;padding:0 3px;border-radius:4px}
+.rnote{font-size:14px;color:var(--mut);margin:0}
+.sub{font:700 14px/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:6px 0 -4px}
 .fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 .rate{display:flex;gap:6px;margin-top:4px}
 .rate button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
 .rate button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 #upd{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;padding:14px 16px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 15px Inter,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
 .fa{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.hint{font-size:13px;color:var(--mut)}
+.racts{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:14px}
 .sw{background:var(--band);color:var(--bandink);border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center}
 .swt{font:800 clamp(48px,11vw,72px)/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .swp{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:#cdbdb2;margin-top:6px}.swp b{color:#f2b47a}
@@ -99,61 +105,35 @@ header p{margin:6px 0 0;color:#cdbdb2;max-width:60ch}
 .swb .btn{border-color:#5a4234;background:#3a271d;color:#f6ede6;min-height:52px}.swb .btn.pri{background:#c8691f;border-color:#c8691f}
 .swb .btn:disabled{opacity:.4}
 .sw .hint{grid-column:1/-1;margin:0;color:#b3a49a}
-@media(max-width:600px){.sw{grid-template-columns:minmax(0,1fr)}.swb{grid-template-columns:repeat(4,minmax(0,1fr))}.swb .btn{padding:0 6px;font-size:14px}}
+@media(max-width:600px){.roast{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{grid-template-columns:minmax(0,1fr)}.swb{grid-template-columns:repeat(4,minmax(0,1fr))}.swb .btn{padding:0 6px;font-size:14px}}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="sechead"><h2>Neuer Versuch</h2></div>
-  <form class="form" id="tf">
-    <div class="sw" id="sw">
-      <div class="swd"><div class="swt" id="swT">0:00.0</div><div class="swp"><span id="swPh">Bereit</span><span id="swGoal"></span></div><div class="swbar"><i id="swBar"></i></div></div>
-      <div class="swb">
-        <button type="button" class="btn pri" id="swStart">Start</button>
-        <button type="button" class="btn" id="swPress" disabled>Pressen</button>
-        <button type="button" class="btn" id="swStop" disabled>Fertig</button>
-        <button type="button" class="btn" id="swReset">Reset</button>
-      </div>
-      <p class="hint" id="swInfo">Start beim ersten Aufgießen. „Pressen“ trägt die Kontaktzeit ein, „Fertig“ die Pressdauer. Bei Erreichen der Kontaktzeit vibriert das Handy.</p>
-    </div>
-    <div class="fr">
-      <label>Grundrezept<select id="tRec"></select></label>
-      <label>Datum<input type="date" id="tDate"></label>
-      <label>Kaffee (g)<input type="number" step="0.1" inputmode="decimal" id="tCoffee"></label>
-      <label>Wasser (g)<input type="number" step="1" inputmode="numeric" id="tWater"></label>
-      <label>Temperatur (°C)<input type="number" step="1" inputmode="numeric" id="tTemp"></label>
-      <label>Mahlgrad (Klicks)<input type="number" step="1" inputmode="numeric" id="tClicks"></label>
-      <label>Kontaktzeit (m:ss)<input type="text" placeholder="1:30" id="tTime"></label>
-      <label>Methode<select id="tMeth"><option>Standard</option><option>Invertiert</option><option>Bypass</option></select></label>
-      <label>Pressdauer (s)<input type="number" step="1" inputmode="numeric" id="tPress"></label>
-      <label>Milch (ml)<input type="number" step="5" inputmode="numeric" id="tMilk" placeholder="0"></label>
-      <label>Milch-Art<select id="tMilkT"><option>Keine</option><option>Kalt</option><option>Warm</option><option>Geschäumt</option><option>Mikroschaum</option></select></label>
-    </div>
-    <div class="fr">
-      <label>Gesamt (1–5)<div class="rate" data-k="taste"></div></label>
-      <label>Bitterkeit<div class="rate" data-k="bitter"></div></label>
-      <label>Säure<div class="rate" data-k="sour"></div></label>
-      <label>Körper<div class="rate" data-k="body"></div></label>
-    </div>
-    <div class="fr" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">
-      <label>Geschmack / Notiz<textarea rows="2" id="tNote"></textarea></label>
-      <label>Nächste Änderung<textarea rows="2" id="tNext" placeholder="z. B. 5 Klicks gröber"></textarea></label>
-    </div>
-    <div class="fa"><button class="btn pri" type="submit" id="tSave">Versuch speichern</button><button class="btn" type="button" id="tReset">Felder vom Rezept übernehmen</button><span class="hint" id="tRatio"></span></div>
-  </form>
+<section class="band"><div class="wrap">
+  <div class="roast" id="roast" role="radiogroup" aria-label="Röstgrad"></div>
+  <p class="rinfo" id="rInfo"></p>
+  <div class="chips" id="recChips" role="tablist" aria-label="Grundrezept"></div>
+  <div class="brew" id="brew"></div>
 </div></section>
 
 <style>
+.trials{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.tr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.trh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.trh b{font-family:Archivo,sans-serif;font-size:17px}
+.score{font:700 18px Archivo,sans-serif;color:var(--acc);white-space:nowrap}
+.cg{display:flex;flex-wrap:wrap;gap:6px}
+.cg span{font-size:13px;background:var(--accbg);color:var(--acc);border-radius:999px;padding:3px 10px;font-weight:600}
+.cg span.std{background:var(--bg);color:var(--mut);font-weight:500}
+.tr p{margin:0;font-size:15px}
+.ta{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
-td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td.tx{min-width:180px}.score{font-weight:700;color:var(--acc)}
-.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
-.ta{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="sechead"><h2>Versuche</h2><label style="min-width:220px">Filter<select id="flt"></select></label></div>
-  <div class="scroll"><table id="tt"><thead><tr><th>Datum</th><th>Rezept</th><th>g</th><th>Wasser</th><th>°C</th><th>Klicks</th><th>Zeit</th><th>Milch</th><th>Gesamt</th><th>B/S/K</th><th>Notiz → nächste Änderung</th><th></th></tr></thead><tbody></tbody></table></div>
-  <div class="empty" id="tEmpty" hidden>Noch keine Versuche. Der erste Eintrag oben landet hier.</div>
+  <div class="trials" id="trials"></div>
+  <div class="empty" id="tEmpty" hidden>Noch keine Versuche. Speichere oben deinen ersten.</div>
 </div></section>
 
 <style>
@@ -192,12 +172,29 @@ td.tx{min-width:180px}.score{font-weight:700;color:var(--acc)}
 </div></section>
 
 <style>
-dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);background:var(--bg);color:var(--ink)}
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);max-height:92vh;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(20,12,8,.55)}
 dialog form{padding:22px;display:grid;gap:12px}dialog h3{font-size:22px}
+dialog.sheet{width:min(520px,100vw);max-width:100vw}
+@media(max-width:600px){dialog.sheet{margin:auto 0 0;width:100vw;border-radius:20px 20px 0 0}dialog.sheet form{padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+.stdv{font-size:14px;color:var(--mut);margin:-6px 0 0}.stdv b{color:var(--ink)}
+.stp{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:10px;align-items:stretch}
+.stp button{min-height:56px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:700 18px Archivo,sans-serif;cursor:pointer}
+.stp input{min-height:56px;text-align:center;font:700 26px Archivo,sans-serif}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.opts button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
+<dialog id="ed" class="sheet"><form method="dialog" id="edf">
+  <h3 id="edT"></h3>
+  <p class="stdv" id="edStd"></p>
+  <div id="edBody"></div>
+  <div class="fa"><button class="btn pri" value="ok">Übernehmen</button><button class="btn" value="std" formnovalidate id="edStdBtn">Standard</button><button class="btn" value="cancel" formnovalidate>Abbrechen</button></div>
+</form></dialog>
+
 <dialog id="dlg"><form method="dialog" id="rf">
-  <h3 id="rfTitle">Rezept bearbeiten</h3>
+  <h3 id="rfTitle">Grundrezept bearbeiten</h3>
+  <p class="hint" style="margin:-4px 0 0">Das sind die Standardwerte. Für einen einzelnen Versuch tippst du stattdessen direkt auf die Werte in der Anleitung.</p>
   <label>Name<input id="rName" required></label>
   <div class="fr">
     <label>Kaffee (g)<input type="number" step="0.1" id="rCoffee"></label>
@@ -243,18 +240,41 @@ const LK='aeropress-logbuch-v1',$=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const firstNum=v=>{const m=String(v??'').match(/\d+(?:[.,]\d+)?/);return m?m[0].replace(',','.'):''};
+const nums=v=>(String(v??'').match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>+x.replace(',','.'));
+const firstNum=v=>{const n=nums(v);return n.length?String(n[0]):''};
+const midNum=v=>{const n=nums(v);if(!n.length)return'';const m=n.length>1?(n[0]+n[1])/2:n[0];return String(Math.round(m*10)/10)};
 const ratio=(c,w)=>c>0&&w>0?'1:'+(w/c).toFixed(1):'';
-let S=structuredClone(DEF),ref=null,timer=null,rates={taste:0,bitter:0,sour:0,body:0},editId=null;
+let S=structuredClone(DEF),ref=null,timer=null,editId=null;
 
 function valid(d){return !!(d&&Array.isArray(d.trials)&&(Array.isArray(d.recipes)||(d.profiles&&typeof d.profiles==='object')))}
 function mig(d){
   if(Array.isArray(d.recipes)){d.recipes.forEach(r=>{const o=OLD.find(x=>x.id===r.id);if(o&&r.fill===undefined)r.fill=o.fill;if(o&&r.milk===undefined)r.milk=o.milk});
     d={v:2,roast:'mitteldunkel',profiles:Object.assign(structuredClone(DEF.profiles),{mitteldunkel:{recipes:d.recipes}}),trials:d.trials.map(t=>({roast:'mitteldunkel',...t}))}}
   for(const r of ROASTS)if(!d.profiles[r.k]||!Array.isArray(d.profiles[r.k].recipes))d.profiles[r.k]=structuredClone(DEF.profiles[r.k]);
-  if(!d.profiles[d.roast])d.roast='mitteldunkel';d.v=2;return d}
+  if(!d.profiles[d.roast])d.roast='mitteldunkel';
+  if(!d.sel||typeof d.sel!=='object')d.sel={};
+  if(!d.draft||typeof d.draft!=='object')d.draft={};
+  d.v=2;return d}
 const P=()=>S.profiles[S.roast],R=()=>P().recipes;
 try{const l=JSON.parse(localStorage.getItem(LK));if(valid(l))S=mig(l)}catch(e){}
+S=mig(S);
+
+/* Aktuelles Rezept + Entwurf (Abweichungen vom Standard) */
+const cur=()=>{const rs=R();return rs.find(r=>r.id===S.sel[S.roast])||rs[0]||null};
+const blankDraft=()=>({mods:{},rates:{taste:0,bitter:0,sour:0,body:0},note:'',next:'',date:''});
+function D(){const r=cur();if(!r)return blankDraft();if(!S.draft[r.id])S.draft[r.id]=blankDraft();const d=S.draft[r.id];d.mods=d.mods||{};d.rates=d.rates||blankDraft().rates;return d}
+
+const F={
+ coffee:{l:'Kaffee',u:'g',st:0.5,kind:'num',show:v=>v+' g'},
+ water:{l:'Wasser',u:'g',st:10,kind:'num',show:v=>v+' g'},
+ temp:{l:'Temperatur',u:'°C',st:1,kind:'num',show:v=>v+'°'},
+ clicks:{l:'Mahlgrad',u:'Klicks',st:5,kind:'num',show:v=>v+''},
+ time:{l:'Kontaktzeit',u:'m:ss',st:10,kind:'time',show:v=>v+''},
+ method:{l:'Methode',kind:'sel',opts:['Standard','Invertiert','Bypass'],show:v=>v+''},
+ milk:{l:'Milch',kind:'milk',show:v=>v&&+v.ml>0?v.ml+' ml '+(v.type||''):'Ohne Milch'}};
+const KEYS=Object.keys(F);
+const eff=(r,k)=>{const m=D().mods[k];return m!==undefined&&m!==''?m:r[k]};
+const isMod=k=>D().mods[k]!==undefined&&D().mods[k]!=='';
 
 function setStat(t,c){$('#stat').textContent=t;$('#dot').className='dot '+(c||'')}
 function save(){
@@ -265,122 +285,220 @@ function save(){
   timer=setTimeout(async()=>{try{await ref.set(JSON.parse(JSON.stringify(S)));setStat('Gespeichert in deinem Claude-Konto','ok')}catch(e){setStat('Speichern fehlgeschlagen – lokal gesichert','loc')}},500);
 }
 
-function renderRecs(){
-  $('#recs').innerHTML=R().map(r=>`<article class="rc">
-    <div><h3>${esc(r.name)}</h3><div class="meth">${esc(r.method)} <span class="ratio">${ratio(r.coffee,r.water)}</span></div></div>
-    <div class="kz"><div><b>${esc(r.coffee)} g</b><span>Kaffee</span></div><div><b>${esc(r.water)} g</b><span>Wasser</span></div><div><b>${esc(r.temp)}°</b><span>Temperatur</span></div><div><b>${esc(r.clicks)}</b><span>Klicks · ${esc(r.time)}</span></div></div>
-    ${r.fill?`<div class="fill"><span>Füllstand</span> ${esc(r.fill)}</div>`:''}
-    ${r.milk?`<div class="fill"><span>Milch</span> ${esc(r.milk)}</div>`:''}
-    ${r.steps&&r.steps.length?`<ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}
-    ${r.note?`<p class="note">${esc(r.note)}</p>`:''}
-    <div class="acts"><button class="btn sm pri" data-use="${esc(r.id)}">Versuch damit</button><button class="btn sm" data-edit="${esc(r.id)}">Bearbeiten</button><button class="btn sm" data-dup="${esc(r.id)}">Duplizieren</button><button class="btn sm" data-del="${esc(r.id)}">Löschen</button></div>
-  </article>`).join('')||'<div class="empty">Keine Grundrezepte. Lege oben eins an.</div>';
-  const opts=R().map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');
-  const had=$('#tRec').options.length,cur=$('#tRec').value;$('#tRec').innerHTML=opts+'<option value="">Ohne Rezept</option>';
-  if(had&&[...$('#tRec').options].some(o=>o.value===cur))$('#tRec').value=cur;
-  const f=$('#flt').value;$('#flt').innerHTML='<option value="">Alle Röstgrade</option><option value="@roast">Nur '+esc(RN(S.roast))+'</option>'+opts;if(f)$('#flt').value=f;
+/* Schritte: geänderte Werte im Text ersetzen und markieren */
+function stepHTML(txt,r){
+  const map=new Map();const mk=(from,to)=>{if(from&&to&&from!==to)map.set(from,to)};
+  if(isMod('water'))mk(r.water+' g',eff(r,'water')+' g');
+  if(isMod('coffee'))mk(r.coffee+' g',eff(r,'coffee')+' g');
+  if(isMod('time')&&/^\d+:\d{2}$/.test(r.time)){const ns=sec(eff(r,'time'));if(ns>0){mk(r.time,eff(r,'time'));if(sec(r.time)>10&&ns>10)mk(mmss(sec(r.time)-10),mmss(ns-10))}}
+  let h=esc(txt);if(!map.size)return h;
+  const re=new RegExp('(?<![\\d:.,])('+[...map.keys()].map(k=>esc(k).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\d])','g');
+  return h.replace(re,m=>'<mark>'+esc(map.get(m))+'</mark>')}
+
+function tile(r,k,cls=''){const f=F[k],m=isMod(k),v=eff(r,k);
+  return `<button type="button" class="tile ${cls} ${m?'mod':''}" data-ed="${k}" aria-label="${f.l} ändern"><b>${esc(f.show(v))}</b><span>${f.l}</span>${m?`<s>statt ${esc(f.show(r[k]))}</s>`:''}</button>`}
+
+function renderBrew(){
+  const r=cur(),el=$('#brew');
+  if(!r){el.innerHTML='<div class="empty">Keine Grundrezepte für diesen Röstgrad. Lege oben eins an.</div>';return}
+  const d=D(),nm=KEYS.filter(isMod).length;
+  const milkMod=isMod('milk'),milkV=d.mods.milk;
+  el.innerHTML=`
+  <div class="bh"><h3>${esc(r.name)}</h3><span class="ratio">${ratio(+firstNum(eff(r,'coffee')),+firstNum(eff(r,'water')))?'Verhältnis '+ratio(+firstNum(eff(r,'coffee')),+firstNum(eff(r,'water'))):''}</span></div>
+  <div class="modinfo">${nm?`<span><b>${nm} ${nm===1?'Änderung':'Änderungen'}</b> gegenüber dem Grundrezept</span><button type="button" class="lnk" id="resetMods">Alles auf Standard</button>`:'<span>Tippe auf einen Wert, um ihn für diesen Versuch zu ändern.</span>'}</div>
+  <div class="tiles">${tile(r,'coffee')}${tile(r,'water')}${tile(r,'temp')}${tile(r,'clicks')}${tile(r,'time')}${tile(r,'method','txt')}</div>
+  ${r.fill?`<div class="row"><span>Füllstand</span> ${esc(r.fill)}</div>`:''}
+  <button type="button" class="row ${milkMod?'mod':''}" data-ed="milk"><span>Milch</span> ${milkMod?`<b>${esc(F.milk.show(milkV))}</b>`:esc(r.milk||'Tippen, um Milch einzutragen')}</button>
+  ${r.steps&&r.steps.length?`<ol class="steps">${r.steps.map(s=>`<li>${stepHTML(s,r)}</li>`).join('')}</ol>`:''}
+  ${r.note?`<p class="rnote">${esc(r.note)}</p>`:''}
+  <div class="sw" id="sw">
+    <div class="swd"><div class="swt" id="swT">0:00.0</div><div class="swp"><span id="swPh">Bereit</span><span id="swGoal"></span></div><div class="swbar"><i id="swBar"></i></div></div>
+    <div class="swb">
+      <button type="button" class="btn pri" id="swStart">Start</button>
+      <button type="button" class="btn" id="swPress" disabled>Pressen</button>
+      <button type="button" class="btn" id="swStop" disabled>Fertig</button>
+      <button type="button" class="btn" id="swReset">Reset</button>
+    </div>
+    <p class="hint" id="swInfo"></p>
+  </div>
+  <p class="sub">Bewertung</p>
+  <div class="fr">
+    <label>Gesamt (1–5)<div class="rate" data-k="taste"></div></label>
+    <label>Bitterkeit<div class="rate" data-k="bitter"></div></label>
+    <label>Säure<div class="rate" data-k="sour"></div></label>
+    <label>Körper<div class="rate" data-k="body"></div></label>
+  </div>
+  <div class="fr" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">
+    <label>Geschmack / Notiz<textarea rows="2" id="tNote">${esc(d.note)}</textarea></label>
+    <label>Nächste Änderung<textarea rows="2" id="tNext" placeholder="z. B. 5 Klicks gröber">${esc(d.next)}</textarea></label>
+  </div>
+  <div class="fa"><button class="btn pri" type="button" id="tSave">Versuch speichern</button><label style="flex:0 1 170px">Datum<input type="date" id="tDate" value="${esc(d.date||today())}"></label></div>
+  <div class="racts"><button class="btn sm" data-edit="${esc(r.id)}">Grundrezept bearbeiten</button><button class="btn sm" data-dup="${esc(r.id)}">Duplizieren</button><button class="btn sm" data-del="${esc(r.id)}">Löschen</button></div>`;
+  rateUI();swBtns();swDraw();
 }
+
+function renderChips(){const c=cur();
+  $('#recChips').innerHTML=R().map(r=>`<button type="button" role="tab" aria-selected="${c&&r.id===c.id}" class="${c&&r.id===c.id?'on':''}" data-sel="${esc(r.id)}">${esc(r.name)}${S.draft[r.id]&&Object.keys(S.draft[r.id].mods||{}).length?' •':''}</button>`).join('')+'<button type="button" class="add" id="addRec">+ Neues Rezept</button>'}
+
+function renderFilter(){const opts=R().map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');
+  const f=$('#flt').value;$('#flt').innerHTML='<option value="">Alle Röstgrade</option><option value="@roast">Nur '+esc(RN(S.roast))+'</option>'+opts;if(f&&[...$('#flt').options].some(o=>o.value===f))$('#flt').value=f}
+
+const TL={coffee:['Kaffee',v=>v+' g'],water:['Wasser',v=>v+' g'],temp:['Temp.',v=>v+'°'],clicks:['Klicks',v=>v],time:['Zeit',v=>v],method:['Methode',v=>v]};
 function renderTrials(){
   const f=$('#flt').value,rows=S.trials.filter(t=>!f||(f==='@roast'?(t.roast||'mitteldunkel')===S.roast:t.recipeId===f)).slice().sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
-  $('#tt tbody').innerHTML=rows.map(t=>`<tr>
-    <td style="white-space:nowrap">${esc(t.date)}</td><td>${esc(t.recipeName)}<div class="hint">${esc(t.method)}${t.roast?' · '+esc(RN(t.roast)):''}</div></td>
-    <td class="n">${esc(t.coffee)}</td><td class="n">${esc(t.water)}<div class="hint">${ratio(+t.coffee,+t.water)}</div></td><td class="n">${esc(t.temp)}</td><td class="n">${esc(t.clicks)}</td><td class="n">${esc(t.time)}${t.press?`<div class="hint">+${esc(t.press)} s</div>`:''}</td><td class="n">${t.milkMl&&+t.milkMl>0?esc(t.milkMl)+' ml<div class="hint">'+esc(t.milkType)+'</div>':'–'}</td>
-    <td class="n score">${t.taste?esc(t.taste)+'/5':'–'}</td><td class="n">${[t.bitter,t.sour,t.body].map(x=>x||'–').join(' / ')}</td>
-    <td class="tx">${esc(t.note)}${t.next?`<div class="hint">→ ${esc(t.next)}</div>`:''}</td>
-    <td><div class="ta"><button class="btn sm" data-tcopy="${esc(t.id)}">Übernehmen</button><button class="btn sm" data-tdel="${esc(t.id)}">Löschen</button></div></td></tr>`).join('');
-  $('#tEmpty').hidden=rows.length>0;$('#tt').hidden=!rows.length;
+  $('#trials').innerHTML=rows.map(t=>{
+    let chips;
+    if(Array.isArray(t.mods)){
+      const ch=t.mods.filter(k=>TL[k]).map(k=>`<span>${TL[k][0]} ${t.std&&t.std[k]!==undefined?esc(TL[k][1](t.std[k]))+' → ':''}${esc(TL[k][1](t[k]))}</span>`);
+      chips=ch.length?ch.join(''):'<span class="std">Grundrezept unverändert</span>';
+    }else chips=Object.keys(TL).filter(k=>t[k]).map(k=>`<span class="std">${TL[k][0]} ${esc(TL[k][1](t[k]))}</span>`).join('');
+    if(t.milkMl&&+t.milkMl>0)chips+=`<span class="${Array.isArray(t.mods)?'':'std'}">Milch ${esc(t.milkMl)} ml ${esc(t.milkType||'')}</span>`;
+    const meas=[t.timeMeas?'gemessen '+esc(t.timeMeas):'',t.press?'Pressen '+esc(t.press)+' s':'',(t.bitter||t.sour||t.body)?'B/S/K '+[t.bitter,t.sour,t.body].map(x=>x||'–').join('/'):'',ratio(+firstNum(t.coffee),+firstNum(t.water))?'Verhältnis '+ratio(+firstNum(t.coffee),+firstNum(t.water)):''].filter(Boolean).join(' · ');
+    return `<article class="tr">
+      <div class="trh"><div><b>${esc(t.recipeName)}</b><div class="hint">${esc(t.date)}${t.roast?' · '+esc(RN(t.roast)):''}</div></div><span class="score">${t.taste?esc(t.taste)+'/5':'–'}</span></div>
+      <div class="cg">${chips}</div>
+      ${meas?`<div class="hint">${meas}</div>`:''}
+      ${t.note?`<p>${esc(t.note)}</p>`:''}${t.next?`<p class="hint">→ ${esc(t.next)}</p>`:''}
+      <div class="ta"><button class="btn sm" data-tcopy="${esc(t.id)}">Als Vorlage nehmen</button><button class="btn sm" data-tdel="${esc(t.id)}">Löschen</button></div></article>`}).join('');
+  $('#tEmpty').hidden=rows.length>0;
 }
-function renderRoast(){const cur=ROASTS.find(r=>r.k===S.roast);
+function renderRoast(){const c=ROASTS.find(r=>r.k===S.roast);
   $('#roast').innerHTML=ROASTS.map(r=>`<button type="button" role="radio" aria-checked="${r.k===S.roast}" data-roast="${r.k}" class="${r.k===S.roast?'on':''}"><i style="background:${r.c}"></i><b>${r.n}</b><span>Röstgrad ${r.sc}</span></button>`).join('');
-  $('#rInfo').textContent=cur.d+' Liegt dein Kaffee dazwischen: nähere Stufe wählen und nur die Temperatur in 2-°C-Schritten anpassen.';$('#rnTitle').textContent='· '+cur.n}
-function setRoast(k){if(!S.profiles[k]||k===S.roast)return;S.roast=k;save();render();fromRec()}
+  $('#rInfo').textContent=c.d}
+function setRoast(k){if(!S.profiles[k]||k===S.roast)return;if(sw.state==='run'||sw.state==='press')return;S.roast=k;swReset(true);save();render()}
 $('#roast').addEventListener('click',e=>{const b=e.target.closest('[data-roast]');if(b)setRoast(b.dataset.roast)});
 $('#roast').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=ROASTS.findIndex(r=>r.k===S.roast),n=ROASTS[(i+(e.key==='ArrowRight'?1:ROASTS.length-1))%ROASTS.length];setRoast(n.k);$('#roast [data-roast="'+n.k+'"]').focus()});
-function render(){renderRoast();renderRecs();renderTrials()}
+function render(){renderRoast();renderChips();renderBrew();renderFilter();renderTrials()}
 
-function rateUI(){document.querySelectorAll('.rate').forEach(el=>{const k=el.dataset.k;el.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${rates[k]===n?'on':''}" aria-label="${n}">${n}</button>`).join('')})}
-document.querySelectorAll('.rate').forEach(el=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=el.dataset.k,n=+b.dataset.n;rates[k]=rates[k]===n?0:n;rateUI()}));
+$('#recChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='addRec')return openDlg(null,'Neues Grundrezept');
+  if(b.dataset.sel&&b.dataset.sel!==(cur()||{}).id){if(sw.state==='run'||sw.state==='press')return;S.sel[S.roast]=b.dataset.sel;swReset(true);save();renderChips();renderBrew()}});
 
-function fillFrom(o){
-  $('#tCoffee').value=firstNum(o.coffee);$('#tWater').value=firstNum(o.water);$('#tTemp').value=firstNum(o.temp);
-  $('#tClicks').value=firstNum(o.clicks);$('#tTime').value=o.time||'';$('#tPress').value=o.press||'';$('#tMilk').value=o.milkMl||'';if(o.milkType)$('#tMilkT').value=o.milkType;
-  const m=String(o.method||'').toLowerCase();$('#tMeth').value=m.includes('invert')?'Invertiert':m.includes('bypass')?'Bypass':'Standard';
-  upRatio();
-}
-function fromRec(){const r=R().find(x=>x.id===$('#tRec').value);if(r)fillFrom(r)}
-function upRatio(){const r=ratio(+$('#tCoffee').value,+$('#tWater').value);$('#tRatio').textContent=r?'Verhältnis '+r:''}
-['#tCoffee','#tWater'].forEach(s=>$(s).addEventListener('input',upRatio));
-$('#tRec').addEventListener('change',fromRec);$('#tReset').addEventListener('click',fromRec);
-$('#tf').addEventListener('submit',e=>{e.preventDefault();
-  const r=R().find(x=>x.id===$('#tRec').value);
-  S.trials.push({id:uid(),roast:S.roast,date:$('#tDate').value||today(),recipeId:r?r.id:'',recipeName:r?r.name:'Ohne Rezept',coffee:$('#tCoffee').value,water:$('#tWater').value,temp:$('#tTemp').value,clicks:$('#tClicks').value,time:$('#tTime').value.trim(),press:$('#tPress').value,milkMl:$('#tMilk').value,milkType:$('#tMilk').value&&+$('#tMilk').value>0?$('#tMilkT').value:'',method:$('#tMeth').value,taste:rates.taste,bitter:rates.bitter,sour:rates.sour,body:rates.body,note:$('#tNote').value.trim(),next:$('#tNext').value.trim()});
-  $('#tNote').value='';$('#tNext').value='';$('#tPress').value='';$('#tMilk').value='';$('#tMilkT').value='Keine';rates={taste:0,bitter:0,sour:0,body:0};rateUI();swReset();save();renderTrials();
-  $('#tSave').textContent='Gespeichert ✓';setTimeout(()=>$('#tSave').textContent='Versuch speichern',1400);
+function rateUI(){const d=D();document.querySelectorAll('#brew .rate').forEach(el=>{const k=el.dataset.k;el.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${d.rates[k]===n?'on':''}" aria-label="${n}">${n}</button>`).join('')})}
+
+/* Bearbeiten-Fenster für einen Wert */
+let edK=null;
+function openEd(k){const r=cur();if(!r)return;edK=k;const f=F[k],d=D(),m=d.mods[k];
+  $('#edT').textContent=f.l+(f.u&&f.kind==='num'?' ('+f.u+')':'');
+  $('#edStd').innerHTML='Grundrezept: <b>'+esc(k==='milk'?(r.milk||'–'):f.show(r[k]))+'</b>';
+  $('#edStdBtn').hidden=m===undefined;
+  let h='';
+  if(f.kind==='num'||f.kind==='time'){const v=m!==undefined?m:(f.kind==='time'?r[k]:midNum(r[k]));
+    const lab=f.kind==='time'?'10 s':(f.st+'').replace('.',',');
+    h=`<div class="stp"><button type="button" data-d="-1">−${lab}</button><input id="edV" ${f.kind==='time'?'inputmode="text" placeholder="1:30"':'inputmode="decimal"'} value="${esc(v)}" autocomplete="off"><button type="button" data-d="1">+${lab}</button></div>`}
+  else if(f.kind==='sel'){const v=m!==undefined?m:'';h=`<div class="opts" id="edO">${f.opts.map(o=>`<button type="button" data-o="${o}" class="${o===v?'on':''}">${o}</button>`).join('')}</div>`}
+  else{const v=m||{ml:'',type:'Warm'};
+    h=`<div class="stp"><button type="button" data-d="-1">−10</button><input id="edV" inputmode="numeric" placeholder="ml" value="${esc(v.ml)}"><button type="button" data-d="1">+10</button></div>
+    <div class="opts" id="edO" style="margin-top:10px">${['Kalt','Warm','Geschäumt','Mikroschaum'].map(o=>`<button type="button" data-o="${o}" class="${o===v.type?'on':''}">${o}</button>`).join('')}</div>`}
+  $('#edBody').innerHTML=h;$('#ed').returnValue='';$('#ed').showModal();
+  const i=$('#edV');if(i&&f.kind!=='milk')setTimeout(()=>{i.focus();i.select()},50)}
+$('#edBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=F[edK];
+  if(b.dataset.o){$('#edO').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
+  const i=$('#edV'),dir=+b.dataset.d;
+  if(f.kind==='time'){const s=Math.max(0,parseT(i.value)+dir*10);i.value=fmtS(s)}
+  else{const st=f.kind==='milk'?10:f.st,v=(parseFloat(String(i.value).replace(',','.'))||0)+dir*st;i.value=String(Math.max(0,Math.round(v*10)/10))}});
+$('#ed').addEventListener('close',()=>{const rv=$('#ed').returnValue,r=cur();if(!r||!edK||(rv!=='ok'&&rv!=='std'))return;const d=D(),f=F[edK];
+  if(rv==='std')delete d.mods[edK];
+  else{let v;
+    if(f.kind==='num'){v=String($('#edV').value).trim().replace(',','.');if(v===''||isNaN(+v)){delete d.mods[edK]}else{v=String(+v);if(v===String(r[edK]))delete d.mods[edK];else d.mods[edK]=v}}
+    else if(f.kind==='time'){const s=parseT($('#edV').value);if(!s)delete d.mods[edK];else{v=fmtS(s);if(v===r[edK])delete d.mods[edK];else d.mods[edK]=v}}
+    else if(f.kind==='sel'){const o=$('#edO .on');if(o)d.mods[edK]=o.dataset.o}
+    else{const ml=+$('#edV').value||0,o=$('#edO .on');if(ml>0)d.mods.milk={ml:String(ml),type:o?o.dataset.o:'Warm'};else delete d.mods.milk}}
+  save();renderChips();renderBrew()});
+
+/* Klicks innerhalb der Anleitung */
+$('#brew').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.ed)return openEd(d.ed);
+  if(b.id==='resetMods'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Wirklich zurücksetzen?';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='Alles auf Standard'}},2500);return}
+    D().mods={};save();renderChips();renderBrew();return}
+  if(b.closest('.rate')){const k=b.closest('.rate').dataset.k,n=+b.dataset.n,rt=D().rates;rt[k]=rt[k]===n?0:n;rateUI();save();return}
+  if(b.id==='tSave')return saveTrial();
+  if(b.id==='swStart')return swStart();if(b.id==='swPress')return swPress();if(b.id==='swStop')return swStop();if(b.id==='swReset')return swReset();
+  if(d.edit)return openDlg(R().find(x=>x.id===d.edit),'Grundrezept bearbeiten');
+  if(d.dup){const r=R().find(x=>x.id===d.dup);const n={...structuredClone(r),id:uid(),name:r.name+' (Kopie)'};R().splice(R().indexOf(r)+1,0,n);S.sel[S.roast]=n.id;save();render();return}
+  if(d.del){if(d.arm!=='1'){d.arm='1';b.textContent='Sicher?';setTimeout(()=>{if(b.isConnected){d.arm='';b.textContent='Löschen'}},2500);return}
+    delete S.draft[d.del];P().recipes=R().filter(x=>x.id!==d.del);save();render()}
 });
+$('#brew').addEventListener('input',e=>{const d=D();if(e.target.id==='tNote')d.note=e.target.value;else if(e.target.id==='tNext')d.next=e.target.value;else if(e.target.id==='tDate')d.date=e.target.value;else return;
+  try{localStorage.setItem(LK,JSON.stringify(S))}catch(x){}clearTimeout(save.t);save.t=setTimeout(save,800)});
+
+function saveTrial(){const r=cur();if(!r)return;const d=D(),mods=KEYS.filter(isMod);
+  const std={};mods.forEach(k=>{if(k!=='milk')std[k]=r[k]});
+  const mk=d.mods.milk;
+  S.trials.push({id:uid(),roast:S.roast,date:$('#tDate').value||today(),recipeId:r.id,recipeName:r.name,
+    coffee:String(eff(r,'coffee')),water:String(eff(r,'water')),temp:String(eff(r,'temp')),clicks:String(eff(r,'clicks')),time:String(eff(r,'time')),method:String(eff(r,'method')),
+    timeMeas:meas.time||'',press:meas.press||'',milkMl:mk?mk.ml:'',milkType:mk?mk.type:'',mods,std,
+    taste:d.rates.taste,bitter:d.rates.bitter,sour:d.rates.sour,body:d.rates.body,note:$('#tNote').value.trim(),next:$('#tNext').value.trim()});
+  /* Änderungen bleiben für den nächsten Versuch stehen, Bewertung und Notizen werden geleert */
+  d.rates={taste:0,bitter:0,sour:0,body:0};d.note='';d.next='';d.date='';
+  swReset(true);save();renderBrew();renderTrials();
+  const b=$('#tSave');b.textContent='Gespeichert ✓';setTimeout(()=>{if(b.isConnected)b.textContent='Versuch speichern'},1600);
+}
 $('#flt').addEventListener('change',renderTrials);
 
-$('#tt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$('#trials').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.tdel){const t=S.trials.find(x=>x.id===b.dataset.tdel);if(!t)return;
     if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Sicher?';setTimeout(()=>{b.dataset.arm='';b.textContent='Löschen'},2500);return}
     S.trials=S.trials.filter(x=>x!==t);save();renderTrials()}
-  if(b.dataset.tcopy){const t=S.trials.find(x=>x.id===b.dataset.tcopy);if(!t)return;if(t.roast&&t.roast!==S.roast)setRoast(t.roast);
-    if([...$('#tRec').options].some(o=>o.value===t.recipeId))$('#tRec').value=t.recipeId;fillFrom(t);$('#tf').scrollIntoView({behavior:'smooth',block:'start'})}
+  if(b.dataset.tcopy){const t=S.trials.find(x=>x.id===b.dataset.tcopy);if(!t)return;
+    if(sw.state==='run'||sw.state==='press')return;
+    if(t.roast&&S.profiles[t.roast])S.roast=t.roast;
+    const r=R().find(x=>x.id===t.recipeId);if(!r){setStat('Grundrezept dieses Versuchs gibt es nicht mehr','loc');return}
+    S.sel[S.roast]=r.id;const d=D();d.mods={};
+    for(const k of Object.keys(TL)){const v=t[k];if(v===undefined||v==='')continue;
+      if(Array.isArray(t.mods)?t.mods.includes(k):(String(v)!==String(r[k])&&String(v)!==firstNum(r[k])))d.mods[k]=String(v)}
+    if(t.milkMl&&+t.milkMl>0)d.mods.milk={ml:String(t.milkMl),type:t.milkType||'Warm'};
+    swReset(true);save();render();$('#brew').scrollIntoView({behavior:'smooth',block:'start'})}
 });
 
 function openDlg(r,title){editId=r?r.id:null;$('#rfTitle').textContent=title;r=r||{};
   $('#rName').value=r.name||'';$('#rCoffee').value=r.coffee??'';$('#rWater').value=r.water??'';$('#rTemp').value=r.temp||'';$('#rClicks').value=r.clicks||'';$('#rTime').value=r.time||'';$('#rMeth').value=r.method||'';$('#rFill').value=r.fill||'';$('#rMilk').value=r.milk||'';$('#rSteps').value=(r.steps||[]).join('\n');$('#rNote').value=r.note||'';
-  $('#dlg').showModal()}
+  $('#dlg').returnValue='';$('#dlg').showModal()}
 $('#dlg').addEventListener('close',()=>{if($('#dlg').returnValue!=='ok')return;
   const o={name:$('#rName').value.trim()||'Ohne Namen',coffee:+$('#rCoffee').value||'',water:+$('#rWater').value||'',temp:$('#rTemp').value.trim(),clicks:$('#rClicks').value.trim(),time:$('#rTime').value.trim(),method:$('#rMeth').value.trim(),fill:$('#rFill').value.trim(),milk:$('#rMilk').value.trim(),steps:$('#rSteps').value.split('\n').map(s=>s.trim()).filter(Boolean),note:$('#rNote').value.trim()};
   if(editId){const r=R().find(x=>x.id===editId);Object.assign(r,o);S.trials.forEach(t=>{if(t.recipeId===editId)t.recipeName=o.name})}
-  else R().push({id:uid(),...o});
+  else{const n={id:uid(),...o};R().push(n);S.sel[S.roast]=n.id}
   save();render()});
-$('#addRec').addEventListener('click',()=>openDlg(null,'Neues Grundrezept'));
-$('#recs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.use){$('#tRec').value=d.use;fromRec();$('#tf').scrollIntoView({behavior:'smooth',block:'start'})}
-  if(d.edit)openDlg(R().find(x=>x.id===d.edit),'Rezept bearbeiten');
-  if(d.dup){const r=R().find(x=>x.id===d.dup);R().splice(R().indexOf(r)+1,0,{...structuredClone(r),id:uid(),name:r.name+' (Kopie)'});save();render()}
-  if(d.del){if(d.arm!=='1'){d.arm='1';b.textContent='Sicher?';setTimeout(()=>{d.arm='';b.textContent='Löschen'},2500);return}
-    P().recipes=R().filter(x=>x.id!==d.del);save();render()}
-});
 
 /* Stoppuhr */
 const parseT=v=>{const m=String(v||'').match(/^\s*(\d+)(?::(\d{1,2}))?\s*$/);return m?(m[2]!==undefined?(+m[1])*60+(+m[2]):+m[1]):0};
 const fmt=ms=>{const t=Math.max(0,ms)/1000,m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)};
 const fmtS=sec=>Math.floor(sec/60)+':'+pad(Math.round(sec%60));
-let sw={state:'idle',t0:0,acc:0,pressAt:0,alarmed:false},raf=0,wl=null,actx=null;
+let sw={state:'idle',t0:0,acc:0,pressAt:0,alarmed:false},raf=0,wl=null,actx=null,meas={time:'',press:''};
 const el=()=>sw.acc+(sw.state==='run'||sw.state==='press'?performance.now()-sw.t0:0);
 function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.5);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.5)}catch(e){}}
 async function wake(on){try{if(on&&'wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(sw.state==='run'||sw.state==='press'))wake(true)});
+const goalS=()=>{const r=cur();return r?parseT(eff(r,'time')):0};
 function swDraw(){
-  const ms=el(),goal=parseT($('#tTime').value)*1000;
+  if(!$('#swT'))return;
+  const ms=el(),goal=goalS()*1000;
   $('#swT').textContent=fmt(ms);
-  $('#swGoal').innerHTML=goal?'Ziel Kontaktzeit <b>'+esc(fmtS(goal/1000))+'</b>':'';
+  $('#swGoal').innerHTML=goal?'Ziel <b>'+esc(fmtS(goal/1000))+'</b>':'';
   const ph={idle:'Bereit',run:'Ziehen',pause:'Pausiert',press:'Pressen …',done:'Fertig'}[sw.state];
   $('#swPh').textContent=sw.state==='press'?ph+' '+((ms-sw.pressAt)/1000).toFixed(0)+' s':ph;
   $('#swBar').style.width=goal?Math.min(100,(sw.state==='press'||sw.state==='done'?sw.pressAt:ms)/goal*100)+'%':'0';
+  $('#sw').classList.toggle('alarm',sw.alarmed);
+  $('#swInfo').textContent=sw.state==='done'?`Kontaktzeit ${meas.time} · Pressen ${meas.press} s – wird mit dem Versuch gespeichert.`:'Start beim ersten Aufgießen. Bei Erreichen der Kontaktzeit vibriert das Handy, „Pressen“ und „Fertig“ messen die echten Zeiten.';
   if(sw.state==='run'&&goal&&ms>=goal&&!sw.alarmed){sw.alarmed=true;$('#sw').classList.add('alarm');try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}beep()}
   if(sw.state==='run'||sw.state==='press')raf=requestAnimationFrame(swDraw);
 }
-function swBtns(){
+function swBtns(){if(!$('#swStart'))return;
   const s=sw.state;$('#swStart').textContent=s==='run'?'Pause':s==='pause'?'Weiter':'Start';
   $('#swStart').disabled=s==='press'||s==='done';$('#swPress').disabled=!(s==='run'||s==='pause');$('#swStop').disabled=s!=='press';
 }
-function swReset(){cancelAnimationFrame(raf);sw={state:'idle',t0:0,acc:0,pressAt:0,alarmed:false};$('#sw').classList.remove('alarm');wake(false);swBtns();swDraw()}
-$('#swStart').addEventListener('click',()=>{
+function swReset(quiet){cancelAnimationFrame(raf);sw={state:'idle',t0:0,acc:0,pressAt:0,alarmed:false};meas={time:'',press:''};wake(false);if(quiet!==true){swBtns();swDraw()}}
+function swStart(){
   if(sw.state==='run'){sw.acc=el();sw.state='pause';cancelAnimationFrame(raf);wake(false)}
   else{if(sw.state==='idle'){beep();try{actx&&actx.resume()}catch(e){}}sw.t0=performance.now();sw.state='run';wake(true);raf=requestAnimationFrame(swDraw)}
-  swBtns();swDraw()});
-$('#swPress').addEventListener('click',()=>{
+  swBtns();swDraw()}
+function swPress(){
   if(sw.state==='pause'){sw.t0=performance.now()}else{sw.acc=el();sw.t0=performance.now()}
-  sw.pressAt=sw.acc;sw.state='press';$('#tTime').value=fmtS(sw.pressAt/1000);
-  cancelAnimationFrame(raf);raf=requestAnimationFrame(swDraw);swBtns()});
-$('#swStop').addEventListener('click',()=>{
+  sw.pressAt=sw.acc;sw.state='press';meas.time=fmtS(sw.pressAt/1000);
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(swDraw);swBtns()}
+function swStop(){
   sw.acc=el();sw.state='done';cancelAnimationFrame(raf);wake(false);
-  $('#tPress').value=Math.round((sw.acc-sw.pressAt)/1000);swBtns();swDraw()});
-$('#swReset').addEventListener('click',swReset);
-$('#tTime').addEventListener('input',()=>{if(sw.state!=='run'&&sw.state!=='press')swDraw()});
+  meas.press=String(Math.round((sw.acc-sw.pressAt)/1000));swBtns();swDraw()}
 
 const IN_ART=typeof claude!=='undefined';
 $('#exp').addEventListener('click',async()=>{const txt=JSON.stringify(S,null,1);
@@ -393,7 +511,7 @@ $('#imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)re
   try{const d=JSON.parse(await f.text());if(!valid(d))throw 0;S=mig(d);save();render();setStat('Import übernommen','ok')}catch(err){setStat('Datei ist kein gültiges Logbuch','loc')}
   e.target.value=''});
 
-$('#tDate').value=today();rateUI();render();fromRec();swReset();
+render();
 
 if(!IN_ART){
   setStat('Auf diesem Gerät gespeichert','ok');
@@ -423,7 +541,7 @@ setStat('Lokal gespeichert, verbinde …','loc');
     const snap=await r.get();clearTimeout(to);
     const d=snap&&typeof snap.data==='function'?snap.data():(snap&&snap.data&&valid(snap.data)?snap.data:snap);
     ref=r;
-    if(valid(d)){S=mig(d);try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}render();fromRec();setStat('Gespeichert in deinem Claude-Konto','ok')}
+    if(valid(d)){S=mig(d);try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}render();setStat('Gespeichert in deinem Claude-Konto','ok')}
     else setStat('Verbunden – speichert ab der ersten Änderung im Konto','ok');
   }catch(e){setStat('Nur in diesem Browser gespeichert','loc')}
 })();
