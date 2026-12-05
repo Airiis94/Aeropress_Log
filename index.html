@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AeroPress Logbuch</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2b1a12">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhiges Werkstattbuch, sachlich, präzise
+   IDEA: Brühprotokoll wie eine Laborkladde – Rezeptkarten oben, Versuchszeilen darunter
+   PICTURE: die Rezeptkarten mit großen Kennzahlen (g, °C, Klicks, Zeit) sind das Bild
+   COLOUR and TYPE: weiß, Espressobraun #2b1a12 als Band, Crema-Orange #c8691f als Akzent; Archivo + Inter
+   LAYOUT: dunkles Kopfband, Karten-Raster, Formular, Tabelle; stapelt unter 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15100d);--ink:light-dark(#1d1410,#f1e9e3);--mut:light-dark(#6d5d54,#b3a49a);--band:light-dark(#2b1a12,#0c0806);--bandink:#f6ede6;--card:light-dark(#f7f2ee,#211812);--line:light-dark(#e4d9d1,#3a2c23);--acc:light-dark(#b65c17,#e08a3c);--accbg:light-dark(#fbeadb,#3a2313)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+label{display:block;font-size:13px;color:var(--mut);font-weight:500}label>input,label>select,label>textarea{margin-top:4px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:var(--bandink)}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+header p{margin:6px 0 0;color:#cdbdb2;max-width:60ch}
+.status{font-size:13px;color:#cdbdb2;display:flex;gap:8px;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;background:#8a7a70}.dot.ok{background:#6cc070}.dot.loc{background:#e0a33c}
+</style>
+<header class="band"><div class="wrap">
+  <div>
+    <h1>AeroPress Logbuch</h1>
+    <p>Grundrezepte nach Röstgrad für KINGrinder K6 – und jeder Versuch daneben notiert.</p>
+  </div>
+  <div class="status"><span class="dot" id="dot"></span><span id="stat">Lädt …</span></div>
+</div></header>
+
+<style>
+.sechead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.sechead h2{font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.rc h3{font-size:22px}.rc .meth{font-size:13px;color:var(--mut)}
+.kz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kz div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.kz b{display:block;font:700 22px/1.1 Archivo,sans-serif;white-space:nowrap}.kz span{font-size:12px;color:var(--mut)}
+.rc ol{margin:0;padding-left:20px;font-size:15px}.rc ol li{margin-bottom:4px}
+.rc .fill{font-size:15px;background:var(--bg);border-left:3px solid var(--acc);padding:6px 10px;border-radius:6px}.rc .fill span{font-size:12px;color:var(--mut);margin-right:6px}
+.rc .note{font-size:14px;color:var(--mut);margin:0}
+.rc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.ratio{font-size:13px;color:var(--acc);font-weight:600}
+.roast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.roast button{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;min-height:60px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.roast i{grid-row:1/3;width:22px;height:30px;border-radius:50%/45%;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18)}
+.roast b{font:700 16px/1.15 Archivo,sans-serif}.roast span{font-size:12px;color:var(--mut)}
+.roast button.on{border:2px solid var(--acc);background:var(--accbg)}
+.roast button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rinfo{margin:10px 0 22px;font-size:15px;color:var(--mut);max-width:80ch}
+.sechead h2 .rn{color:var(--acc)}
+@media(max-width:600px){.roast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.kz{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="wrap">
+  <div class="sechead"><h2>Grundrezepte <span class="rn" id="rnTitle"></span></h2><button class="btn" id="addRec">+ Neues Rezept</button></div>
+  <div class="roast" id="roast" role="radiogroup" aria-label="Röstgrad"></div>
+  <p class="rinfo" id="rInfo"></p>
+  <div class="grid" id="recs"></div>
+</div></section>
+
+<style>
+.form{background:var(--accbg);border-radius:16px;padding:20px;display:grid;gap:14px}
+.fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.rate{display:flex;gap:6px;margin-top:4px}
+.rate button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+.rate button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#upd{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;padding:14px 16px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 15px Inter,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
+.fa{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.hint{font-size:13px;color:var(--mut)}
+.sw{background:var(--band);color:var(--bandink);border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center}
+.swt{font:800 clamp(48px,11vw,72px)/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.swp{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:#cdbdb2;margin-top:6px}.swp b{color:#f2b47a}
+.swbar{height:6px;border-radius:3px;background:#4a3428;margin-top:10px;overflow:hidden}.swbar i{display:block;height:100%;width:0;background:#e08a3c}
+.sw.alarm .swbar i{background:#6cc070}.sw.alarm .swt{color:#f2b47a}
+.swb{display:grid;grid-template-columns:repeat(2,minmax(96px,1fr));gap:8px}
+.swb .btn{border-color:#5a4234;background:#3a271d;color:#f6ede6;min-height:52px}.swb .btn.pri{background:#c8691f;border-color:#c8691f}
+.swb .btn:disabled{opacity:.4}
+.sw .hint{grid-column:1/-1;margin:0;color:#b3a49a}
+@media(max-width:600px){.sw{grid-template-columns:minmax(0,1fr)}.swb{grid-template-columns:repeat(4,minmax(0,1fr))}.swb .btn{padding:0 6px;font-size:14px}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sechead"><h2>Neuer Versuch</h2></div>
+  <form class="form" id="tf">
+    <div class="sw" id="sw">
+      <div class="swd"><div class="swt" id="swT">0:00.0</div><div class="swp"><span id="swPh">Bereit</span><span id="swGoal"></span></div><div class="swbar"><i id="swBar"></i></div></div>
+      <div class="swb">
+        <button type="button" class="btn pri" id="swStart">Start</button>
+        <button type="button" class="btn" id="swPress" disabled>Pressen</button>
+        <button type="button" class="btn" id="swStop" disabled>Fertig</button>
+        <button type="button" class="btn" id="swReset">Reset</button>
+      </div>
+      <p class="hint" id="swInfo">Start beim ersten Aufgießen. „Pressen“ trägt die Kontaktzeit ein, „Fertig“ die Pressdauer. Bei Erreichen der Kontaktzeit vibriert das Handy.</p>
+    </div>
+    <div class="fr">
+      <label>Grundrezept<select id="tRec"></select></label>
+      <label>Datum<input type="date" id="tDate"></label>
+      <label>Kaffee (g)<input type="number" step="0.1" inputmode="decimal" id="tCoffee"></label>
+      <label>Wasser (g)<input type="number" step="1" inputmode="numeric" id="tWater"></label>
+      <label>Temperatur (°C)<input type="number" step="1" inputmode="numeric" id="tTemp"></label>
+      <label>Mahlgrad (Klicks)<input type="number" step="1" inputmode="numeric" id="tClicks"></label>
+      <label>Kontaktzeit (m:ss)<input type="text" placeholder="1:30" id="tTime"></label>
+      <label>Methode<select id="tMeth"><option>Standard</option><option>Invertiert</option><option>Bypass</option></select></label>
+      <label>Pressdauer (s)<input type="number" step="1" inputmode="numeric" id="tPress"></label>
+      <label>Milch (ml)<input type="number" step="5" inputmode="numeric" id="tMilk" placeholder="0"></label>
+      <label>Milch-Art<select id="tMilkT"><option>Keine</option><option>Kalt</option><option>Warm</option><option>Geschäumt</option><option>Mikroschaum</option></select></label>
+    </div>
+    <div class="fr">
+      <label>Gesamt (1–5)<div class="rate" data-k="taste"></div></label>
+      <label>Bitterkeit<div class="rate" data-k="bitter"></div></label>
+      <label>Säure<div class="rate" data-k="sour"></div></label>
+      <label>Körper<div class="rate" data-k="body"></div></label>
+    </div>
+    <div class="fr" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">
+      <label>Geschmack / Notiz<textarea rows="2" id="tNote"></textarea></label>
+      <label>Nächste Änderung<textarea rows="2" id="tNext" placeholder="z. B. 5 Klicks gröber"></textarea></label>
+    </div>
+    <div class="fa"><button class="btn pri" type="submit" id="tSave">Versuch speichern</button><button class="btn" type="button" id="tReset">Felder vom Rezept übernehmen</button><span class="hint" id="tRatio"></span></div>
+  </form>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.tx{min-width:180px}.score{font-weight:700;color:var(--acc)}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+.ta{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sechead"><h2>Versuche</h2><label style="min-width:220px">Filter<select id="flt"></select></label></div>
+  <div class="scroll"><table id="tt"><thead><tr><th>Datum</th><th>Rezept</th><th>g</th><th>Wasser</th><th>°C</th><th>Klicks</th><th>Zeit</th><th>Milch</th><th>Gesamt</th><th>B/S/K</th><th>Notiz → nächste Änderung</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="empty" id="tEmpty" hidden>Noch keine Versuche. Der erste Eintrag oben landet hier.</div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.box h3{font-size:20px;margin-bottom:10px}
+</style>
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.tip{border-top:3px solid var(--acc);background:var(--card);border-radius:0 0 14px 14px;padding:14px 16px}
+.tip h3{font-size:17px;margin-bottom:6px}.tip p{margin:0;font-size:15px}
+</style>
+<section class="band" style="padding-top:0" id="tipps"><div class="wrap">
+  <div class="sechead"><h2>Tipps für den besten AeroPress-Kaffee</h2></div>
+  <div class="tips"><div class="tip"><h3>Bohnen</h3><p>Am besten schmecken sie etwa 1–6 Wochen nach dem Röstdatum. Luftdicht, dunkel und kühl lagern, nicht im Kühlschrank. Erst direkt vor dem Brühen mahlen.</p></div><div class="tip"><h3>Wasser</h3><p>Gefiltertes oder eher weiches Wasser schmeckt klarer, sehr hartes macht den Kaffee flach. Temperatur im Kännchen messen statt schätzen.</p></div><div class="tip"><h3>Waage statt Augenmaß</h3><p>Kaffee und Wasser wiegen. Für die Tasse funktioniert 1:13 bis 1:17, für Konzentrat 1:3 bis 1:5. Markierungen nur als Orientierung.</p></div><div class="tip"><h3>Vorbereiten</h3><p>Papierfilter mit heißem Wasser spülen: Das nimmt den Papiergeschmack und wärmt die Kappe vor. AeroPress und Tasse ebenfalls vorwärmen.</p></div><div class="tip"><h3>Technik</h3><p>Kurz vorquellen lassen, gleichmäßig rühren, Kolben sofort aufsetzen. Langsam 20–40 s pressen und beim Zischen stoppen, denn der Rest bringt nur Bitterkeit.</p></div><div class="tip"><h3>Röstgrad</h3><p>Heller heißt heißer, feiner und länger, dunkler heißt kühler, gröber und kürzer. Einen hohen Robusta-Anteil wie eine halbe Stufe dunkler behandeln.</p></div><div class="tip"><h3>Zwischenstufen</h3><p>Liegt dein Kaffee zwischen zwei Stufen, nimm die nähere und passe nur die Temperatur in 2-°C-Schritten an. Bohne, Frische und Blend machen mehr aus als eine feinere Röstgrad-Skala.</p></div><div class="tip"><h3>Filter</h3><p>Papier gibt einen klaren Kaffee mit wenig Öl. Ein Metallfilter bringt mehr Körper und etwas Satz. Zwei Papierfilter erhöhen den Widerstand beim Konzentrat.</p></div><div class="tip"><h3>Mühle (K6)</h3><p>Den Nullpunkt gelegentlich prüfen. Ein Tropfen Wasser auf die Bohnen vor dem Mahlen verringert die Statik. Danach Restmehl ausklopfen.</p></div><div class="tip"><h3>Pflege</h3><p>Puck direkt auswerfen und abspülen. Den Kolben nicht zusammengesteckt lagern, sonst verformt sich die Gummidichtung mit der Zeit.</p></div><div class="tip"><h3>Systematisch</h3><p>Pro Versuch nur eine Variable ändern und den Versuch hier eintragen. Nach 3–5 Versuchen weißt du, was beim Kaffee wirkt.</p></div><div class="tip"><h3>Milch</h3><p>Für Schaum kalte Vollmilch (ca. 5 °C) nehmen und nur bis etwa 60 °C erhitzen. Bei heißerer Milch geht die Süße verloren.</p></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="box"><h3>Feinjustierung</h3>
+    <div class="scroll"><table><thead><tr><th>Geschmack</th><th>Ursache</th><th>Lösung</th></tr></thead><tbody>
+      <tr><td>Bitter, kratzig, trocken</td><td>Überextraktion</td><td>5–10 Klicks gröber, kürzer ziehen lassen, 2–3 °C kühler</td></tr>
+      <tr><td>Sauer, dünn, wässrig</td><td>Unterextraktion</td><td>5 Klicks feiner, 15–30 s länger, etwas heißer</td></tr>
+      <tr><td>Pressen extrem schwer</td><td>zu fein</td><td>5 Klicks gröber oder nur ein Filter</td></tr>
+      <tr><td>Pressen fällt durch</td><td>zu grob</td><td>feiner mahlen</td></tr>
+    </tbody></table></div>
+    <p class="hint">Füllstände gelten für die AeroPress Original in Standard-Position und sind Richtwerte (±15 ml). Einmal mit der Waage nachmessen und im Rezept korrigieren. Invertiert gelten die Ziffern nicht.</p>
+    <p class="hint">Immer nur eine Variable pro Versuch ändern. Zuerst Temperatur und Zeit, danach den Mahlgrad.</p>
+  </div>
+  <div class="box"><h3>Daten sichern</h3>
+    <p class="hint" style="margin-top:0">Rezepte und Versuche werden automatisch gespeichert. Zusätzlich kannst du alles als JSON kopieren und später wieder einlesen.</p>
+    <div class="fa"><button class="btn sm" id="exp">JSON kopieren</button><label class="btn sm" style="display:inline-flex;align-items:center;color:var(--ink);font-size:14px">JSON einlesen<input type="file" accept=".json,application/json" id="imp" hidden></label></div>
+    <textarea id="expTxt" rows="4" readonly hidden style="margin-top:10px;font-size:13px"></textarea>
+    <p class="hint">Druckversion: <a href="https://claude.ai/artifact/8j5is6SkGPx8beXsdx5F7E" style="color:var(--acc)">AeroPress Spickzettel – Amesú</a></p>
+  </div>
+</div></section>
+
+<style>
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(20,12,8,.55)}
+dialog form{padding:22px;display:grid;gap:12px}dialog h3{font-size:22px}
+</style>
+<dialog id="dlg"><form method="dialog" id="rf">
+  <h3 id="rfTitle">Rezept bearbeiten</h3>
+  <label>Name<input id="rName" required></label>
+  <div class="fr">
+    <label>Kaffee (g)<input type="number" step="0.1" id="rCoffee"></label>
+    <label>Wasser (g)<input type="number" step="1" id="rWater"></label>
+    <label>Temperatur<input id="rTemp" placeholder="86–88"></label>
+    <label>Klicks<input id="rClicks" placeholder="70–80"></label>
+    <label>Kontaktzeit<input id="rTime" placeholder="1:30"></label>
+    <label>Methode<input id="rMeth" placeholder="Standard oder invertiert"></label>
+  </div>
+  <label>Füllstand auf der Kammer (mit Kaffee)<input id="rFill" placeholder="z. B. ca. (4)"></label>
+  <label>Milch-Empfehlung<input id="rMilk" placeholder="z. B. Cappuccino 100–120 ml Schaum"></label>
+  <label>Ablauf (ein Schritt pro Zeile)<textarea id="rSteps" rows="6"></textarea></label>
+  <label>Notiz<textarea id="rNote" rows="3"></textarea></label>
+  <div class="fa"><button class="btn pri" value="ok">Speichern</button><button class="btn" value="cancel" formnovalidate>Abbrechen</button></div>
+</form></dialog>
+
+<script>
+{
+const pad=n=>String(n).padStart(2,'0');
+const sec=t=>{const[m,x]=String(t).split(':');return(+m)*60+(+x||0)};
+const mmss=x=>Math.floor(x/60)+':'+pad(x%60);
+const ROASTS=[
+ {k:'hell',n:'Hell',sc:'1–2',c:'#b98a5a',d:'Fruchtig, säurebetont, dichte Bohne. Braucht Hitze und Zeit: 93–96 °C, feiner mahlen, rund 2 Minuten.'},
+ {k:'mittel',n:'Mittel',sc:'3',c:'#8a5a35',d:'Ausgewogen, nussig bis karamellig. 90–92 °C, mittelfein, rund 1:45.'},
+ {k:'mitteldunkel',n:'Mittel-dunkel',sc:'3–4',c:'#5e3a22',d:'Schokoladig, wenig Säure, oft Blends mit Robusta wie der Amesú. 86–90 °C, rund 1:30.'},
+ {k:'dunkel',n:'Dunkel',sc:'5',c:'#2e1a10',d:'Röstig, ölig, wird schnell bitter. 82–85 °C, gröber mahlen, kurz ziehen lassen.'}];
+const RN=k=>(ROASTS.find(r=>r.k===k)||{}).n||'';
+function mk(pre,p){return[
+ {id:pre+'1',name:'Normale Tasse (~200 ml)',coffee:15,water:230,temp:p.tt,clicks:p.tc,time:p.tz,method:'Standard oder invertiert',fill:'ca. (4), knapp darüber',milk:'Schwarz oder 20–40 ml warme Milch',steps:['Papierfilter mit heißem Wasser spülen, AeroPress und Tasse vorwärmen.',`Kaffee rein, ~50 g Wasser draufgießen, 10 s umrühren und ${p.bl} s quellen lassen.`,'Bis 230 g auffüllen, Kolben aufsetzen (Vakuum, damit nichts durchtropft).',`Bei ${mmss(sec(p.tz)-10)} kurz schwenken oder umrühren, bei ${p.tz} langsam pressen (~30 s). Stopp, sobald es zischt.`],note:p.n1},
+ {id:pre+'2',name:'Bypass (schnelle Variante)',coffee:15,water:120,temp:p.tt,clicks:p.tc,time:p.bz,method:'Bypass',fill:'ca. (2)',milk:'Optional 20–40 ml, statt eines Teils des Bypass-Wassers',steps:['15 g Kaffee mit 120 g Wasser aufgießen.',`${p.bz} min ziehen lassen, dann pressen.`,'~100 g heißes Wasser dazugießen.'],note:p.n2},
+ {id:pre+'3',name:'Espresso-ähnlich (~50 ml)',coffee:18,water:70,temp:p.et,clicks:p.ec,time:p.ez,method:'Invertiert',fill:'Standard: knapp unter (1) · invertiert: nach Waage',milk:'Cappuccino 100–120 ml Schaum · Flat White ~100 ml Mikroschaum · Latte 180–200 ml',steps:['AeroPress invertiert aufstellen, gut vorwärmen. Zwei Papierfilter einlegen und spülen.','Kaffee einfüllen und leicht ebnen, alle 70 g Wasser zügig dazugeben.','10–15 s kräftig umrühren, Deckel mit Filter aufschrauben.',`Bei ${mmss(sec(p.ez)-10)} umdrehen, bei ${p.ez} langsam und mit festem Druck pressen (20–30 s) und bis zum Ende durchdrücken.`],note:p.n3}]}
+const OLD=[
+ {id:'r1',name:'Normale Tasse (~200 ml)',coffee:15,water:230,temp:'86–88',clicks:'70–80',time:'1:30',method:'Standard oder invertiert',fill:'ca. (4), knapp darüber',milk:'Schwarz oder 20–40 ml warme Milch',steps:['Papierfilter mit heißem Wasser spülen, AeroPress und Tasse vorwärmen.','Kaffee rein, ~50 g Wasser draufgießen, 10 s umrühren und 20 s quellen lassen.','Bis 230 g auffüllen, Kolben aufsetzen (Vakuum, damit nichts durchtropft).','Bei 1:20 kurz schwenken oder umrühren, bei 1:30 langsam pressen (~30 s). Stopp, sobald es zischt.'],note:'Pressen ca. 30 s.'},
+ {id:'r2',name:'Bypass (schnelle Variante)',coffee:15,water:120,temp:'86–88',clicks:'70–80',time:'1:00',method:'Bypass',fill:'ca. (2)',milk:'Optional 20–40 ml, statt eines Teils des Bypass-Wassers',steps:['15 g Kaffee mit 120 g Wasser aufgießen.','1 min ziehen lassen, dann pressen.','~100 g heißes Wasser dazugießen.'],note:'Hält die Extraktion bei Robusta mild und braucht weniger Wasser aus der Lanze auf einmal.'},
+ {id:'r3',name:'Espresso-ähnlich (~50 ml)',coffee:18,water:70,temp:'88–90',clicks:'40–50',time:'1:00',method:'Invertiert',fill:'Standard: knapp unter (1) · invertiert: nach Waage',milk:'Cappuccino 100–120 ml Schaum · Flat White ~100 ml Mikroschaum · Latte 180–200 ml',steps:['AeroPress invertiert aufstellen, gut vorwärmen. Zwei Papierfilter einlegen und spülen.','Kaffee einfüllen und leicht ebnen, alle 70 g Wasser zügig dazugeben.','10–15 s kräftig umrühren, Deckel mit Filter aufschrauben.','Bei 0:50 umdrehen, bei 1:00 langsam und mit festem Druck pressen (20–30 s) und bis zum Ende durchdrücken.'],note:'Dichtes Konzentrat ohne echte Crema. Gute Basis für Cappuccino oder Flat White.'}
+];
+const DEF={v:2,roast:'mitteldunkel',trials:[],profiles:{
+ hell:{recipes:mk('h',{tt:'93–96',tc:'60–70',tz:'2:00',bl:30,bz:'1:30',et:'94–96',ec:'35–45',ez:'1:15',n1:'Helle Röstungen geben ihren Geschmack langsam ab. Ist es sauer, zuerst die Temperatur erhöhen, dann feiner mahlen.',n2:'Längere Ziehzeit, damit das Konzentrat nicht sauer wird.',n3:'Säurebetonter als ein dunkles Konzentrat. Mit Milch eher Flat White als Latte.'})},
+ mittel:{recipes:mk('m',{tt:'90–92',tc:'65–75',tz:'1:45',bl:25,bz:'1:15',et:'90–92',ec:'40–50',ez:'1:00',n1:'Ausgewogener Startpunkt. Von hier aus in 5-Klick-Schritten justieren.',n2:'Schnell und rund.',n3:'Kräftig, gute Basis für Cappuccino.'})},
+ mitteldunkel:{recipes:structuredClone(OLD)},
+ dunkel:{recipes:mk('d',{tt:'82–85',tc:'75–85',tz:'1:15',bl:15,bz:'0:50',et:'85–88',ec:'45–55',ez:'0:50',n1:'Dunkle Röstungen extrahieren schnell. Ist es bitter, zuerst kühler brühen, dann gröber mahlen.',n2:'Kurz halten, sonst wird es aschig.',n3:'Gröber und kürzer als bei helleren Röstungen, sonst wird es kratzig.'})}}};
+const LK='aeropress-logbuch-v1',$=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const firstNum=v=>{const m=String(v??'').match(/\d+(?:[.,]\d+)?/);return m?m[0].replace(',','.'):''};
+const ratio=(c,w)=>c>0&&w>0?'1:'+(w/c).toFixed(1):'';
+let S=structuredClone(DEF),ref=null,timer=null,rates={taste:0,bitter:0,sour:0,body:0},editId=null;
+
+function valid(d){return !!(d&&Array.isArray(d.trials)&&(Array.isArray(d.recipes)||(d.profiles&&typeof d.profiles==='object')))}
+function mig(d){
+  if(Array.isArray(d.recipes)){d.recipes.forEach(r=>{const o=OLD.find(x=>x.id===r.id);if(o&&r.fill===undefined)r.fill=o.fill;if(o&&r.milk===undefined)r.milk=o.milk});
+    d={v:2,roast:'mitteldunkel',profiles:Object.assign(structuredClone(DEF.profiles),{mitteldunkel:{recipes:d.recipes}}),trials:d.trials.map(t=>({roast:'mitteldunkel',...t}))}}
+  for(const r of ROASTS)if(!d.profiles[r.k]||!Array.isArray(d.profiles[r.k].recipes))d.profiles[r.k]=structuredClone(DEF.profiles[r.k]);
+  if(!d.profiles[d.roast])d.roast='mitteldunkel';d.v=2;return d}
+const P=()=>S.profiles[S.roast],R=()=>P().recipes;
+try{const l=JSON.parse(localStorage.getItem(LK));if(valid(l))S=mig(l)}catch(e){}
+
+function setStat(t,c){$('#stat').textContent=t;$('#dot').className='dot '+(c||'')}
+function save(){
+  try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}
+  clearTimeout(timer);
+  if(!ref){if(IN_ART)setStat('Nur in diesem Browser gespeichert','loc');else setStat('Auf diesem Gerät gespeichert','ok');return}
+  setStat('Speichert …','ok');
+  timer=setTimeout(async()=>{try{await ref.set(JSON.parse(JSON.stringify(S)));setStat('Gespeichert in deinem Claude-Konto','ok')}catch(e){setStat('Speichern fehlgeschlagen – lokal gesichert','loc')}},500);
+}
+
+function renderRecs(){
+  $('#recs').innerHTML=R().map(r=>`<article class="rc">
+    <div><h3>${esc(r.name)}</h3><div class="meth">${esc(r.method)} <span class="ratio">${ratio(r.coffee,r.water)}</span></div></div>
+    <div class="kz"><div><b>${esc(r.coffee)} g</b><span>Kaffee</span></div><div><b>${esc(r.water)} g</b><span>Wasser</span></div><div><b>${esc(r.temp)}°</b><span>Temperatur</span></div><div><b>${esc(r.clicks)}</b><span>Klicks · ${esc(r.time)}</span></div></div>
+    ${r.fill?`<div class="fill"><span>Füllstand</span> ${esc(r.fill)}</div>`:''}
+    ${r.milk?`<div class="fill"><span>Milch</span> ${esc(r.milk)}</div>`:''}
+    ${r.steps&&r.steps.length?`<ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}
+    ${r.note?`<p class="note">${esc(r.note)}</p>`:''}
+    <div class="acts"><button class="btn sm pri" data-use="${esc(r.id)}">Versuch damit</button><button class="btn sm" data-edit="${esc(r.id)}">Bearbeiten</button><button class="btn sm" data-dup="${esc(r.id)}">Duplizieren</button><button class="btn sm" data-del="${esc(r.id)}">Löschen</button></div>
+  </article>`).join('')||'<div class="empty">Keine Grundrezepte. Lege oben eins an.</div>';
+  const opts=R().map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');
+  const had=$('#tRec').options.length,cur=$('#tRec').value;$('#tRec').innerHTML=opts+'<option value="">Ohne Rezept</option>';
+  if(had&&[...$('#tRec').options].some(o=>o.value===cur))$('#tRec').value=cur;
+  const f=$('#flt').value;$('#flt').innerHTML='<option value="">Alle Röstgrade</option><option value="@roast">Nur '+esc(RN(S.roast))+'</option>'+opts;if(f)$('#flt').value=f;
+}
+function renderTrials(){
+  const f=$('#flt').value,rows=S.trials.filter(t=>!f||(f==='@roast'?(t.roast||'mitteldunkel')===S.roast:t.recipeId===f)).slice().sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
+  $('#tt tbody').innerHTML=rows.map(t=>`<tr>
+    <td style="white-space:nowrap">${esc(t.date)}</td><td>${esc(t.recipeName)}<div class="hint">${esc(t.method)}${t.roast?' · '+esc(RN(t.roast)):''}</div></td>
+    <td class="n">${esc(t.coffee)}</td><td class="n">${esc(t.water)}<div class="hint">${ratio(+t.coffee,+t.water)}</div></td><td class="n">${esc(t.temp)}</td><td class="n">${esc(t.clicks)}</td><td class="n">${esc(t.time)}${t.press?`<div class="hint">+${esc(t.press)} s</div>`:''}</td><td class="n">${t.milkMl&&+t.milkMl>0?esc(t.milkMl)+' ml<div class="hint">'+esc(t.milkType)+'</div>':'–'}</td>
+    <td class="n score">${t.taste?esc(t.taste)+'/5':'–'}</td><td class="n">${[t.bitter,t.sour,t.body].map(x=>x||'–').join(' / ')}</td>
+    <td class="tx">${esc(t.note)}${t.next?`<div class="hint">→ ${esc(t.next)}</div>`:''}</td>
+    <td><div class="ta"><button class="btn sm" data-tcopy="${esc(t.id)}">Übernehmen</button><button class="btn sm" data-tdel="${esc(t.id)}">Löschen</button></div></td></tr>`).join('');
+  $('#tEmpty').hidden=rows.length>0;$('#tt').hidden=!rows.length;
+}
+function renderRoast(){const cur=ROASTS.find(r=>r.k===S.roast);
+  $('#roast').innerHTML=ROASTS.map(r=>`<button type="button" role="radio" aria-checked="${r.k===S.roast}" data-roast="${r.k}" class="${r.k===S.roast?'on':''}"><i style="background:${r.c}"></i><b>${r.n}</b><span>Röstgrad ${r.sc}</span></button>`).join('');
+  $('#rInfo').textContent=cur.d+' Liegt dein Kaffee dazwischen: nähere Stufe wählen und nur die Temperatur in 2-°C-Schritten anpassen.';$('#rnTitle').textContent='· '+cur.n}
+function setRoast(k){if(!S.profiles[k]||k===S.roast)return;S.roast=k;save();render();fromRec()}
+$('#roast').addEventListener('click',e=>{const b=e.target.closest('[data-roast]');if(b)setRoast(b.dataset.roast)});
+$('#roast').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=ROASTS.findIndex(r=>r.k===S.roast),n=ROASTS[(i+(e.key==='ArrowRight'?1:ROASTS.length-1))%ROASTS.length];setRoast(n.k);$('#roast [data-roast="'+n.k+'"]').focus()});
+function render(){renderRoast();renderRecs();renderTrials()}
+
+function rateUI(){document.querySelectorAll('.rate').forEach(el=>{const k=el.dataset.k;el.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${rates[k]===n?'on':''}" aria-label="${n}">${n}</button>`).join('')})}
+document.querySelectorAll('.rate').forEach(el=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=el.dataset.k,n=+b.dataset.n;rates[k]=rates[k]===n?0:n;rateUI()}));
+
+function fillFrom(o){
+  $('#tCoffee').value=firstNum(o.coffee);$('#tWater').value=firstNum(o.water);$('#tTemp').value=firstNum(o.temp);
+  $('#tClicks').value=firstNum(o.clicks);$('#tTime').value=o.time||'';$('#tPress').value=o.press||'';$('#tMilk').value=o.milkMl||'';if(o.milkType)$('#tMilkT').value=o.milkType;
+  const m=String(o.method||'').toLowerCase();$('#tMeth').value=m.includes('invert')?'Invertiert':m.includes('bypass')?'Bypass':'Standard';
+  upRatio();
+}
+function fromRec(){const r=R().find(x=>x.id===$('#tRec').value);if(r)fillFrom(r)}
+function upRatio(){const r=ratio(+$('#tCoffee').value,+$('#tWater').value);$('#tRatio').textContent=r?'Verhältnis '+r:''}
+['#tCoffee','#tWater'].forEach(s=>$(s).addEventListener('input',upRatio));
+$('#tRec').addEventListener('change',fromRec);$('#tReset').addEventListener('click',fromRec);
+$('#tf').addEventListener('submit',e=>{e.preventDefault();
+  const r=R().find(x=>x.id===$('#tRec').value);
+  S.trials.push({id:uid(),roast:S.roast,date:$('#tDate').value||today(),recipeId:r?r.id:'',recipeName:r?r.name:'Ohne Rezept',coffee:$('#tCoffee').value,water:$('#tWater').value,temp:$('#tTemp').value,clicks:$('#tClicks').value,time:$('#tTime').value.trim(),press:$('#tPress').value,milkMl:$('#tMilk').value,milkType:$('#tMilk').value&&+$('#tMilk').value>0?$('#tMilkT').value:'',method:$('#tMeth').value,taste:rates.taste,bitter:rates.bitter,sour:rates.sour,body:rates.body,note:$('#tNote').value.trim(),next:$('#tNext').value.trim()});
+  $('#tNote').value='';$('#tNext').value='';$('#tPress').value='';$('#tMilk').value='';$('#tMilkT').value='Keine';rates={taste:0,bitter:0,sour:0,body:0};rateUI();swReset();save();renderTrials();
+  $('#tSave').textContent='Gespeichert ✓';setTimeout(()=>$('#tSave').textContent='Versuch speichern',1400);
+});
+$('#flt').addEventListener('change',renderTrials);
+
+$('#tt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tdel){const t=S.trials.find(x=>x.id===b.dataset.tdel);if(!t)return;
+    if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Sicher?';setTimeout(()=>{b.dataset.arm='';b.textContent='Löschen'},2500);return}
+    S.trials=S.trials.filter(x=>x!==t);save();renderTrials()}
+  if(b.dataset.tcopy){const t=S.trials.find(x=>x.id===b.dataset.tcopy);if(!t)return;if(t.roast&&t.roast!==S.roast)setRoast(t.roast);
+    if([...$('#tRec').options].some(o=>o.value===t.recipeId))$('#tRec').value=t.recipeId;fillFrom(t);$('#tf').scrollIntoView({behavior:'smooth',block:'start'})}
+});
+
+function openDlg(r,title){editId=r?r.id:null;$('#rfTitle').textContent=title;r=r||{};
+  $('#rName').value=r.name||'';$('#rCoffee').value=r.coffee??'';$('#rWater').value=r.water??'';$('#rTemp').value=r.temp||'';$('#rClicks').value=r.clicks||'';$('#rTime').value=r.time||'';$('#rMeth').value=r.method||'';$('#rFill').value=r.fill||'';$('#rMilk').value=r.milk||'';$('#rSteps').value=(r.steps||[]).join('\n');$('#rNote').value=r.note||'';
+  $('#dlg').showModal()}
+$('#dlg').addEventListener('close',()=>{if($('#dlg').returnValue!=='ok')return;
+  const o={name:$('#rName').value.trim()||'Ohne Namen',coffee:+$('#rCoffee').value||'',water:+$('#rWater').value||'',temp:$('#rTemp').value.trim(),clicks:$('#rClicks').value.trim(),time:$('#rTime').value.trim(),method:$('#rMeth').value.trim(),fill:$('#rFill').value.trim(),milk:$('#rMilk').value.trim(),steps:$('#rSteps').value.split('\n').map(s=>s.trim()).filter(Boolean),note:$('#rNote').value.trim()};
+  if(editId){const r=R().find(x=>x.id===editId);Object.assign(r,o);S.trials.forEach(t=>{if(t.recipeId===editId)t.recipeName=o.name})}
+  else R().push({id:uid(),...o});
+  save();render()});
+$('#addRec').addEventListener('click',()=>openDlg(null,'Neues Grundrezept'));
+$('#recs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.use){$('#tRec').value=d.use;fromRec();$('#tf').scrollIntoView({behavior:'smooth',block:'start'})}
+  if(d.edit)openDlg(R().find(x=>x.id===d.edit),'Rezept bearbeiten');
+  if(d.dup){const r=R().find(x=>x.id===d.dup);R().splice(R().indexOf(r)+1,0,{...structuredClone(r),id:uid(),name:r.name+' (Kopie)'});save();render()}
+  if(d.del){if(d.arm!=='1'){d.arm='1';b.textContent='Sicher?';setTimeout(()=>{d.arm='';b.textContent='Löschen'},2500);return}
+    P().recipes=R().filter(x=>x.id!==d.del);save();render()}
+});
+
+/* Stoppuhr */
+const parseT=v=>{const m=String(v||'').match(/^\s*(\d+)(?::(\d{1,2}))?\s*$/);return m?(m[2]!==undefined?(+m[1])*60+(+m[2]):+m[1]):0};
+const fmt=ms=>{const t=Math.max(0,ms)/1000,m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)};
+const fmtS=sec=>Math.floor(sec/60)+':'+pad(Math.round(sec%60));
+let sw={state:'idle',t0:0,acc:0,pressAt:0,alarmed:false},raf=0,wl=null,actx=null;
+const el=()=>sw.acc+(sw.state==='run'||sw.state==='press'?performance.now()-sw.t0:0);
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.5);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.5)}catch(e){}}
+async function wake(on){try{if(on&&'wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}if(!on&&wl){await wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(sw.state==='run'||sw.state==='press'))wake(true)});
+function swDraw(){
+  const ms=el(),goal=parseT($('#tTime').value)*1000;
+  $('#swT').textContent=fmt(ms);
+  $('#swGoal').innerHTML=goal?'Ziel Kontaktzeit <b>'+esc(fmtS(goal/1000))+'</b>':'';
+  const ph={idle:'Bereit',run:'Ziehen',pause:'Pausiert',press:'Pressen …',done:'Fertig'}[sw.state];
+  $('#swPh').textContent=sw.state==='press'?ph+' '+((ms-sw.pressAt)/1000).toFixed(0)+' s':ph;
+  $('#swBar').style.width=goal?Math.min(100,(sw.state==='press'||sw.state==='done'?sw.pressAt:ms)/goal*100)+'%':'0';
+  if(sw.state==='run'&&goal&&ms>=goal&&!sw.alarmed){sw.alarmed=true;$('#sw').classList.add('alarm');try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}beep()}
+  if(sw.state==='run'||sw.state==='press')raf=requestAnimationFrame(swDraw);
+}
+function swBtns(){
+  const s=sw.state;$('#swStart').textContent=s==='run'?'Pause':s==='pause'?'Weiter':'Start';
+  $('#swStart').disabled=s==='press'||s==='done';$('#swPress').disabled=!(s==='run'||s==='pause');$('#swStop').disabled=s!=='press';
+}
+function swReset(){cancelAnimationFrame(raf);sw={state:'idle',t0:0,acc:0,pressAt:0,alarmed:false};$('#sw').classList.remove('alarm');wake(false);swBtns();swDraw()}
+$('#swStart').addEventListener('click',()=>{
+  if(sw.state==='run'){sw.acc=el();sw.state='pause';cancelAnimationFrame(raf);wake(false)}
+  else{if(sw.state==='idle'){beep();try{actx&&actx.resume()}catch(e){}}sw.t0=performance.now();sw.state='run';wake(true);raf=requestAnimationFrame(swDraw)}
+  swBtns();swDraw()});
+$('#swPress').addEventListener('click',()=>{
+  if(sw.state==='pause'){sw.t0=performance.now()}else{sw.acc=el();sw.t0=performance.now()}
+  sw.pressAt=sw.acc;sw.state='press';$('#tTime').value=fmtS(sw.pressAt/1000);
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(swDraw);swBtns()});
+$('#swStop').addEventListener('click',()=>{
+  sw.acc=el();sw.state='done';cancelAnimationFrame(raf);wake(false);
+  $('#tPress').value=Math.round((sw.acc-sw.pressAt)/1000);swBtns();swDraw()});
+$('#swReset').addEventListener('click',swReset);
+$('#tTime').addEventListener('input',()=>{if(sw.state!=='run'&&sw.state!=='press')swDraw()});
+
+const IN_ART=typeof claude!=='undefined';
+$('#exp').addEventListener('click',async()=>{const txt=JSON.stringify(S,null,1);
+  if(!IN_ART){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='aeropress-logbuch-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();$('#exp').textContent='Gespeichert ✓';setTimeout(()=>$('#exp').textContent='JSON sichern',2000);return}catch(e){}}
+  const ta=$('#expTxt');ta.value=txt;ta.hidden=false;ta.select();
+  try{await navigator.clipboard.writeText(txt);$('#exp').textContent='Kopiert ✓'}catch(e){$('#exp').textContent='Unten markiert – Strg+C'}
+  setTimeout(()=>$('#exp').textContent=IN_ART?'JSON kopieren':'JSON sichern',2000)});
+if(!IN_ART)$('#exp').textContent='JSON sichern';
+$('#imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!valid(d))throw 0;S=mig(d);save();render();setStat('Import übernommen','ok')}catch(err){setStat('Datei ist kein gültiges Logbuch','loc')}
+  e.target.value=''});
+
+$('#tDate').value=today();rateUI();render();fromRec();swReset();
+
+if(!IN_ART){
+  setStat('Auf diesem Gerät gespeichert','ok');
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  if('serviceWorker' in navigator&&location.protocol==='https:'){
+    const hadCtrl=!!navigator.serviceWorker.controller;let reloading=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(!hadCtrl||reloading)return;reloading=true;
+      const b=document.createElement('button');b.id='upd';b.textContent='Neue Version verfügbar – tippen zum Aktualisieren';
+      b.onclick=()=>location.reload();document.body.appendChild(b);
+    });
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+      const chk=()=>reg.update().catch(()=>{});
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});
+      setInterval(chk,60*60*1000);
+    }).catch(()=>{});
+  }
+}else{
+setStat('Lokal gespeichert, verbinde …','loc');
+(async()=>{
+  try{
+    const db=await claude.use('db'),user=await claude.use('user');
+    if(!db||!user){setStat('Nur in diesem Browser gespeichert','loc');return}
+    const id=await user.id();if(!id){setStat('Nur in diesem Browser gespeichert','loc');return}
+    const r=db.collection('data/users/'+id).doc('logbuch');
+    const to=setTimeout(()=>setStat('Konto nicht erreichbar – lokal gesichert','loc'),10000);
+    const snap=await r.get();clearTimeout(to);
+    const d=snap&&typeof snap.data==='function'?snap.data():(snap&&snap.data&&valid(snap.data)?snap.data:snap);
+    ref=r;
+    if(valid(d)){S=mig(d);try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}render();fromRec();setStat('Gespeichert in deinem Claude-Konto','ok')}
+    else setStat('Verbunden – speichert ab der ersten Änderung im Konto','ok');
+  }catch(e){setStat('Nur in diesem Browser gespeichert','loc')}
+})();
+}
+}
+</script>
+</body>
+</html>
