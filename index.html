@@ -42,13 +42,15 @@ header h1{font-size:20px;font-weight:800;white-space:nowrap}
 .hr{display:flex;gap:10px;align-items:center}
 .rbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid #5a4234;background:#3a271d;color:#f6ede6;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .rbtn i{width:12px;height:16px;border-radius:50%/45%;display:inline-block}
-@media(max-width:600px){#stat{display:none}}
+.rbtn.ib{padding:0 11px}
+@media(max-width:600px){#stat{display:none}.ibt{display:none}}
 .status{font-size:13px;color:#cdbdb2;display:flex;gap:8px;align-items:center}
 .dot{width:9px;height:9px;border-radius:50%;background:#8a7a70}.dot.ok{background:#6cc070}.dot.loc{background:#e0a33c}
 </style>
 <header class="band"><div class="wrap">
   <h1>AeroPress</h1>
   <div class="hr"><button type="button" class="rbtn" id="rBtn" aria-haspopup="dialog"></button>
+  <button type="button" class="rbtn ib" data-go="bib" aria-label="Bibliothek und Statistik" title="Bibliothek & Statistik"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="ibt">Bibliothek</span></button>
   <div class="status" title="Speicherstatus"><span class="dot" id="dot"></span><span id="stat">Lädt …</span></div></div>
 </div></header>
 
@@ -141,13 +143,14 @@ button.row{padding-right:24px}button.row::after{top:5px;right:7px;font-size:11px
 .rate{gap:4px;margin-top:2px}.rate button{width:auto;flex:1 1 0;height:38px;min-width:0;border-radius:8px}
 .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .notes textarea{min-height:42px;resize:none;overflow:hidden;font-size:15px;padding:6px 8px}
-.savebar{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;align-items:end}
+.savebar{display:grid;grid-template-columns:auto minmax(0,1fr) 140px;gap:8px;align-items:end}
+.savebar .star{min-width:52px;font-size:22px;padding:0 10px}.savebar .star[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
 .savebar .btn{min-height:46px}.savebar input{min-height:46px}
 .racts{padding-top:8px;gap:4px 16px}.racts .btn{border:0;background:none;padding:0;min-height:32px;color:var(--mut);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.info2{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:360px){.tile b{font-size:18px}}
 </style>
-<section class="band daily"><div class="wrap">
+<section class="band daily mainv"><div class="wrap">
   <div class="chips" id="recChips" role="tablist" aria-label="Grundrezept"></div>
   <div class="brew" id="brew"></div>
 </div></section>
@@ -167,11 +170,71 @@ button.row{padding-right:24px}button.row::after{top:5px;right:7px;font-size:11px
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
+.sechead h2 .rn{color:var(--acc);font-size:.6em}
+.tr.fav{border-color:var(--acc)}
+.favs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:8px}
+.fc{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px;gap:10px;align-items:center}
+.fcm>b{font:700 16px Archivo,sans-serif}.fcm .cg{margin-top:4px;gap:4px}.fcm .cg span{font-size:12px;padding:2px 8px}
+.fn{margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcr{display:grid;grid-template-columns:auto auto;gap:4px 2px;align-items:center;justify-items:end}
+.fcr .btn{grid-column:1/-1;min-height:36px;width:100%}
+.fcr .stb{min-height:32px;font-size:20px}
+.stb{background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:var(--mut);padding:2px 4px;min-width:36px;min-height:36px}
+.stb.on{color:var(--acc)}
+.trs{display:flex;align-items:center;gap:4px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:700 16px Archivo,sans-serif;color:var(--mut);cursor:pointer;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.bf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:14px}
+#fStar[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:600px){.bf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bf #fStar{grid-column:1/-1}}
+.grp{margin-bottom:22px}
+.grph{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}
+.grph h3{font-size:19px}.grph span{font-size:13px;color:var(--mut)}
+.stbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
+.stbox h3{font-size:18px;margin-bottom:4px}
+.stbox>p.hint{margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:8px 0 12px}
+.kpis div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.kpis b{display:block;font:700 20px/1.1 Archivo,sans-serif}.kpis span{font-size:12px;color:var(--mut)}
+.ovt td,.ovt th{padding:7px 6px;font-size:14px;vertical-align:middle}
+.ovt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ovt tr[data-srec]{cursor:pointer}
+.ovt td:first-child{min-width:130px}.ovt td:first-child b{font-size:14px}
+@media(max-width:600px){.ovt .wd{display:none}}
+.ovt tr[data-srec]:hover td{background:var(--accbg)}
+.hc{display:inline-block;min-width:44px;text-align:center;border-radius:6px;padding:3px 6px;font-weight:700;font-variant-numeric:tabular-nums}
+.vrow{margin-bottom:12px}
+.vrow h4{margin:0 0 4px;font:600 13px Inter,sans-serif;color:var(--mut)}
+.cells{display:flex;gap:2px;overflow-x:auto;padding-bottom:2px}
+.cell{flex:0 0 auto;min-width:58px;border-radius:6px;padding:6px 6px 5px;text-align:center;line-height:1.15}
+.cell .bk{font-size:12px;opacity:.85}.cell b{display:block;font:700 17px Archivo,sans-serif}.cell .cn{font-size:11px;opacity:.8}
+.cell.best{outline:2px solid var(--ink);outline-offset:-2px}
+.legend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin:4px 0 12px}
+.legend i{display:block;width:140px;height:10px;border-radius:5px}
+.mx{border-collapse:separate;border-spacing:2px;width:auto}
+.mx th,.mx td{padding:0;border:0;font-size:12px;text-align:center}
+.mx th{padding:4px 6px;color:var(--mut)}
+.mx td{min-width:46px;height:40px;border-radius:6px;font-weight:700;font-variant-numeric:tabular-nums}
+.mx td.e{background:var(--bg);color:var(--mut);font-weight:400}
+.tend{margin:0;padding-left:20px;font-size:15px}.tend li{margin-bottom:4px}.tend small{color:var(--mut)}
+.sweet{background:var(--accbg);border-radius:10px;padding:10px 12px;font-size:15px;margin-bottom:12px}
+.sweet b{color:var(--acc)}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="sechead"><h2>Versuche</h2><label style="min-width:220px">Filter<select id="flt"></select></label></div>
-  <div class="trials" id="trials"></div>
-  <div class="empty" id="tEmpty" hidden>Noch keine Versuche. Speichere oben deinen ersten.</div>
+<section class="band mainv" style="padding-top:0"><div class="wrap">
+  <div class="sechead"><h2>★ Favoriten <span class="rn" id="favRn"></span></h2><button class="btn sm" data-go="bib">Bibliothek & Statistik →</button></div>
+  <div class="favs" id="favs"></div>
+  <div class="empty" id="favEmpty" hidden></div>
+</div></section>
+
+<section class="band" id="bib" hidden><div class="wrap">
+  <div class="sechead"><h2>Bibliothek</h2><button class="btn sm" data-go="home">← Zurück</button></div>
+  <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="list" class="on">Versuche</button><button type="button" role="tab" data-tab="stats">Statistik</button></div>
+  <div id="bibList">
+    <div class="bf"><label>Röstgrad<select id="fRoast"></select></label><label>Rezept<select id="fRec"></select></label><button type="button" class="btn sm" id="fStar" aria-pressed="false">☆ nur Favoriten</button></div>
+    <div id="bibGroups"></div>
+  </div>
+  <div id="bibStats" hidden></div>
 </div></section>
 
 <style>
@@ -185,12 +248,12 @@ th{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
 .tip{border-top:3px solid var(--acc);background:var(--card);border-radius:0 0 14px 14px;padding:14px 16px}
 .tip h3{font-size:17px;margin-bottom:6px}.tip p{margin:0;font-size:15px}
 </style>
-<section class="band" style="padding-top:0" id="tipps"><div class="wrap">
+<section class="band mainv" style="padding-top:0" id="tipps"><div class="wrap">
   <div class="sechead"><h2>Tipps für den besten AeroPress-Kaffee</h2></div>
   <div class="tips"><div class="tip"><h3>Bohnen</h3><p>Am besten schmecken sie etwa 1–6 Wochen nach dem Röstdatum. Luftdicht, dunkel und kühl lagern, nicht im Kühlschrank. Erst direkt vor dem Brühen mahlen.</p></div><div class="tip"><h3>Wasser</h3><p>Gefiltertes oder eher weiches Wasser schmeckt klarer, sehr hartes macht den Kaffee flach. Temperatur im Kännchen messen statt schätzen.</p></div><div class="tip"><h3>Waage statt Augenmaß</h3><p>Kaffee und Wasser wiegen. Für die Tasse funktioniert 1:13 bis 1:17, für Konzentrat 1:3 bis 1:5. Markierungen nur als Orientierung.</p></div><div class="tip"><h3>Vorbereiten</h3><p>Papierfilter mit heißem Wasser spülen: Das nimmt den Papiergeschmack und wärmt die Kappe vor. AeroPress und Tasse ebenfalls vorwärmen.</p></div><div class="tip"><h3>Technik</h3><p>Kurz vorquellen lassen, gleichmäßig rühren, Kolben sofort aufsetzen. Langsam 20–40 s pressen und beim Zischen stoppen, denn der Rest bringt nur Bitterkeit.</p></div><div class="tip"><h3>Röstgrad</h3><p>Heller heißt heißer, feiner und länger, dunkler heißt kühler, gröber und kürzer. Einen hohen Robusta-Anteil wie eine halbe Stufe dunkler behandeln.</p></div><div class="tip"><h3>Zwischenstufen</h3><p>Liegt dein Kaffee zwischen zwei Stufen, nimm die nähere und passe nur die Temperatur in 2-°C-Schritten an. Bohne, Frische und Blend machen mehr aus als eine feinere Röstgrad-Skala.</p></div><div class="tip"><h3>Filter</h3><p>Papier gibt einen klaren Kaffee mit wenig Öl. Ein Metallfilter bringt mehr Körper und etwas Satz. Zwei Papierfilter erhöhen den Widerstand beim Konzentrat.</p></div><div class="tip"><h3>Mühle (K6)</h3><p>Den Nullpunkt gelegentlich prüfen. Ein Tropfen Wasser auf die Bohnen vor dem Mahlen verringert die Statik. Danach Restmehl ausklopfen.</p></div><div class="tip"><h3>Pflege</h3><p>Puck direkt auswerfen und abspülen. Den Kolben nicht zusammengesteckt lagern, sonst verformt sich die Gummidichtung mit der Zeit.</p></div><div class="tip"><h3>Systematisch</h3><p>Pro Versuch nur eine Variable ändern und den Versuch hier eintragen. Nach 3–5 Versuchen weißt du, was beim Kaffee wirkt.</p></div><div class="tip"><h3>Milch</h3><p>Für Schaum kalte Vollmilch (ca. 5 °C) nehmen und nur bis etwa 60 °C erhitzen. Bei heißerer Milch geht die Süße verloren.</p></div></div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap two">
+<section class="band mainv" style="padding-top:0"><div class="wrap two">
   <div class="box"><h3>Feinjustierung</h3>
     <div class="scroll"><table><thead><tr><th>Geschmack</th><th>Ursache</th><th>Lösung</th></tr></thead><tbody>
       <tr><td>Bitter, kratzig, trocken</td><td>Überextraktion</td><td>5–10 Klicks gröber, kürzer ziehen lassen, 2–3 °C kühler</td></tr>
@@ -444,7 +507,7 @@ function renderBrew(){
     <label>Geschmack / Notiz<textarea rows="1" id="tNote">${esc(d.note)}</textarea></label>
     <label>Nächste Änderung<textarea rows="1" id="tNext" placeholder="z. B. 5 Klicks gröber">${esc(d.next)}</textarea></label>
   </div>
-  <div class="savebar"><button class="btn pri" type="button" id="tSave">Versuch speichern</button><label>Datum<input type="date" id="tDate" value="${esc(d.date||today())}"></label></div>
+  <div class="savebar"><button class="btn star" type="button" id="tStar" aria-pressed="${!!d.star}" aria-label="Als Favorit markieren" title="Favorit – erscheint auf der Startseite">${d.star?'★':'☆'}</button><button class="btn pri" type="button" id="tSave">Versuch speichern</button><label>Datum<input type="date" id="tDate" value="${esc(d.date||today())}"></label></div>
   <div class="racts"><button class="btn sm" data-edit="${esc(r.id)}">Grundrezept bearbeiten</button><button class="btn sm" data-dup="${esc(r.id)}">Duplizieren</button><button class="btn sm" data-del="${esc(r.id)}">Löschen</button></div>`;
   rateUI();swBtns();swDraw();el.querySelectorAll('textarea').forEach(grow);
 }
@@ -453,28 +516,131 @@ function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}
 function renderChips(){const c=cur();
   $('#recChips').innerHTML=R().map(r=>`<button type="button" role="tab" aria-selected="${c&&r.id===c.id}" class="${c&&r.id===c.id?'on':''}" data-sel="${esc(r.id)}">${esc(r.name)}${S.draft[r.id]&&Object.keys(S.draft[r.id].mods||{}).length?' •':''}</button>`).join('')+'<button type="button" class="add" id="addRec">+ Neues Rezept</button>'}
 
-function renderFilter(){const opts=R().map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');
-  const f=$('#flt').value;$('#flt').innerHTML='<option value="">Alle Röstgrade</option><option value="@roast">Nur '+esc(RN(S.roast))+'</option>'+opts;if(f&&[...$('#flt').options].some(o=>o.value===f))$('#flt').value=f}
-
 const TL={coffee:['Kaffee',v=>v+' g'],water:['Wasser',v=>v+' g'],temp:['Temp.',v=>v+'°'],clicks:['Klicks',v=>v],time:['Zeit',v=>v],method:['Methode',v=>v]};
-function renderTrials(){
-  const f=$('#flt').value,rows=S.trials.filter(t=>!f||(f==='@roast'?(t.roast||'mitteldunkel')===S.roast:t.recipeId===f)).slice().sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
-  $('#trials').innerHTML=rows.map(t=>{
-    let chips;
-    if(Array.isArray(t.mods)){
-      const ch=t.mods.filter(k=>TL[k]).map(k=>`<span>${TL[k][0]} ${t.std&&t.std[k]!==undefined?esc(TL[k][1](t.std[k]))+' → ':''}${esc(TL[k][1](t[k]))}</span>`);
-      chips=ch.length?ch.join(''):'<span class="std">Grundrezept unverändert</span>';
-    }else chips=Object.keys(TL).filter(k=>t[k]).map(k=>`<span class="std">${TL[k][0]} ${esc(TL[k][1](t[k]))}</span>`).join('');
-    if(t.milkMl&&+t.milkMl>0)chips+=`<span class="${Array.isArray(t.mods)?'':'std'}">Milch ${esc(t.milkMl)} ml ${esc(t.milkType||'')}</span>`;
-    const meas=[t.timeMeas?'gemessen '+esc(t.timeMeas):'',t.press?'Pressen '+esc(t.press)+' s':'',(t.bitter||t.sour||t.body)?'B/S/K '+[t.bitter,t.sour,t.body].map(x=>x||'–').join('/'):'',ratio(+firstNum(t.coffee),+firstNum(t.water))?'Verhältnis '+ratio(+firstNum(t.coffee),+firstNum(t.water)):''].filter(Boolean).join(' · ');
-    return `<article class="tr">
-      <div class="trh"><div><b>${esc(t.recipeName)}</b><div class="hint">${esc(t.date)}${t.roast?' · '+esc(RN(t.roast)):''}</div></div><span class="score">${t.taste?esc(t.taste)+'/5':'–'}</span></div>
-      <div class="cg">${chips}</div>
-      ${meas?`<div class="hint">${meas}</div>`:''}
-      ${t.note?`<p>${esc(t.note)}</p>`:''}${t.next?`<p class="hint">→ ${esc(t.next)}</p>`:''}
-      <div class="ta"><button class="btn sm" data-tcopy="${esc(t.id)}">Als Vorlage nehmen</button><button class="btn sm" data-tdel="${esc(t.id)}">Löschen</button></div></article>`}).join('');
-  $('#tEmpty').hidden=rows.length>0;
+const tRoast=t=>t.roast||'mitteldunkel';
+const tKey=t=>tRoast(t)+'|'+t.recipeId;
+const recOf=(roast,id)=>((S.profiles[roast]||{}).recipes||[]).find(r=>r.id===id);
+const tName=t=>{const r=recOf(tRoast(t),t.recipeId);return r?r.name:(t.recipeName||'Ohne Rezept')};
+function favCard(t){
+  const ch=Array.isArray(t.mods)?t.mods.filter(k=>TL[k]).map(k=>`<span>${TL[k][0]} ${esc(TL[k][1](t[k]))}</span>`):[];
+  if(t.milkMl&&+t.milkMl>0)ch.push(`<span>Milch ${esc(t.milkMl)} ml</span>`);
+  return `<article class="tr fav fc"><div class="fcm"><b>${esc(tName(t))}</b> <span class="hint">${esc(t.date)}</span>
+    <div class="cg">${ch.length?ch.join(''):'<span class="std">Grundrezept</span>'}</div>${t.note?`<div class="hint fn">${esc(t.note)}</div>`:''}</div>
+    <div class="fcr"><span class="score">${t.taste?esc(t.taste)+'/5':'–'}</span><button type="button" class="stb on" data-star="${esc(t.id)}" aria-pressed="true" aria-label="Favorit entfernen">★</button><button class="btn sm pri" data-tcopy="${esc(t.id)}">Laden</button></div></article>`}
+function trialCard(t,compact){
+  let chips;
+  if(Array.isArray(t.mods)){
+    const ch=t.mods.filter(k=>TL[k]).map(k=>`<span>${TL[k][0]} ${t.std&&t.std[k]!==undefined?esc(TL[k][1](t.std[k]))+' → ':''}${esc(TL[k][1](t[k]))}</span>`);
+    chips=ch.length?ch.join(''):'<span class="std">Grundrezept unverändert</span>';
+  }else chips=Object.keys(TL).filter(k=>t[k]).map(k=>`<span class="std">${TL[k][0]} ${esc(TL[k][1](t[k]))}</span>`).join('');
+  if(t.milkMl&&+t.milkMl>0)chips+=`<span class="${Array.isArray(t.mods)?'':'std'}">Milch ${esc(t.milkMl)} ml ${esc(t.milkType||'')}</span>`;
+  const rt=ratio(+firstNum(t.coffee),+firstNum(t.water));
+  const meas=[t.timeMeas?'gemessen '+esc(t.timeMeas):'',t.press?'Pressen '+esc(t.press)+' s':'',(t.bitter||t.sour||t.body)?'B/S/K '+[t.bitter,t.sour,t.body].map(x=>x||'–').join('/'):'',rt?'Verhältnis '+rt:''].filter(Boolean).join(' · ');
+  return `<article class="tr ${t.star?'fav':''}">
+    <div class="trh"><div><b>${esc(t.date)}</b><div class="hint">${esc(t.method||'')}</div></div><div class="trs"><span class="score">${t.taste?esc(t.taste)+'/5':'–'}</span><button type="button" class="stb ${t.star?'on':''}" data-star="${esc(t.id)}" aria-pressed="${!!t.star}" aria-label="Favorit">${t.star?'★':'☆'}</button></div></div>
+    <div class="cg">${chips}</div>
+    ${meas&&!compact?`<div class="hint">${meas}</div>`:''}
+    ${t.note?`<p>${esc(t.note)}</p>`:''}${t.next&&!compact?`<p class="hint">→ ${esc(t.next)}</p>`:''}
+    <div class="ta"><button class="btn sm ${compact?'pri':''}" data-tcopy="${esc(t.id)}">${compact?'Laden':'Als Vorlage nehmen'}</button>${compact?'':`<button class="btn sm" data-tdel="${esc(t.id)}">Löschen</button>`}</div></article>`}
+const byDate=(a,b)=>(b.date+b.id).localeCompare(a.date+a.id);
+function renderFavs(){
+  const all=S.trials.filter(t=>t.star),f=all.filter(t=>tRoast(t)===S.roast).sort((a,b)=>(b.taste||0)-(a.taste||0)||byDate(a,b));
+  $('#favRn').textContent='· '+RN(S.roast);
+  $('#favs').innerHTML=f.map(favCard).join('');
+  const other=all.length-f.length,n=S.trials.length;
+  $('#favEmpty').hidden=f.length>0;
+  $('#favEmpty').innerHTML=(n?`Noch keine Favoriten für ${esc(RN(S.roast))}. `:'Noch keine Versuche. ')+'Bewerte einen Versuch und tippe vor dem Speichern auf ☆ – er erscheint dann hier. Alle Versuche liegen in der Bibliothek.'+(other?` (${other} Favorit${other>1?'en':''} bei anderen Röstgraden.)`:'');
 }
+function renderTrials(){renderFavs();if(!$('#bib').hidden)renderBib()}
+
+/* ---------- Bibliothek ---------- */
+let bibTab='list',fStar=false,statKey='';
+function bibFilters(){
+  const fr=$('#fRoast').value||'',frc=$('#fRec').value||'';
+  $('#fRoast').innerHTML='<option value="">Alle Röstgrade</option>'+ROASTS.map(r=>`<option value="${r.k}">${r.n}</option>`).join('');$('#fRoast').value=fr;
+  const keys=[...new Set(S.trials.filter(t=>!fr||tRoast(t)===fr).map(tKey))];
+  $('#fRec').innerHTML='<option value="">Alle Rezepte</option>'+keys.map(k=>{const t=S.trials.find(x=>tKey(x)===k);return `<option value="${esc(k)}">${esc(tName(t))}${fr?'':' · '+esc(RN(tRoast(t)))}</option>`}).join('');
+  if(keys.includes(frc))$('#fRec').value=frc;
+  $('#fStar').setAttribute('aria-pressed',fStar);$('#fStar').textContent=(fStar?'★':'☆')+' nur Favoriten'}
+function renderBibList(){bibFilters();
+  const fr=$('#fRoast').value,frc=$('#fRec').value;
+  const rows=S.trials.filter(t=>(!fr||tRoast(t)===fr)&&(!frc||tKey(t)===frc)&&(!fStar||t.star));
+  const groups=new Map();rows.sort(byDate).forEach(t=>{const k=tKey(t);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(t)});
+  $('#bibGroups').innerHTML=groups.size?[...groups].map(([k,ts])=>{const st=recStats(S.trials.filter(t=>tKey(t)===k));
+    return `<div class="grp"><div class="grph"><h3>${esc(tName(ts[0]))}</h3><span>${esc(RN(tRoast(ts[0])))} · ${ts.length} ${ts.length===1?'Versuch':'Versuche'}${st.avg?' · Ø '+st.avg.toFixed(1):''}${st.stars?' · ★ '+st.stars:''}</span><button type="button" class="lnk" data-srec="${esc(k)}">Statistik →</button></div>
+      <div class="trials">${ts.map(t=>trialCard(t,false)).join('')}</div></div>`}).join(''):'<div class="empty">Keine Versuche für diese Auswahl.</div>'}
+
+/* ---------- Statistik ---------- */
+const VARS=[
+ {k:'clicks',l:'Mahlgrad (Klicks)',st:5,get:t=>+midNum(t.clicks),fmt:v=>String(v),lo:'feiner',hi:'gröber'},
+ {k:'temp',l:'Temperatur',st:1,get:t=>+midNum(t.temp),fmt:v=>v+'°',lo:'kühler',hi:'heißer'},
+ {k:'time',l:'Kontaktzeit',st:10,get:t=>parseT(t.time),fmt:v=>fmtS(v),lo:'kürzer',hi:'länger'},
+ {k:'ratio',l:'Verhältnis',st:0.5,get:t=>{const c=+firstNum(t.coffee),w=+firstNum(t.water);return c>0&&w>0?w/c:0},fmt:v=>'1:'+String(v).replace('.',','),lo:'kräftiger (weniger Wasser je g)',hi:'milder (mehr Wasser je g)'},
+ {k:'coffee',l:'Kaffee',st:0.5,get:t=>+firstNum(t.coffee),fmt:v=>String(v).replace('.',',')+' g',lo:'weniger Kaffee',hi:'mehr Kaffee'},
+ {k:'water',l:'Wasser',st:2,get:t=>+firstNum(t.water),fmt:v=>v+' g',lo:'weniger Wasser',hi:'mehr Wasser'}];
+const bucket=(v,st)=>Math.round(Math.round(v/st)*st*10)/10;
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const median=a=>{if(!a.length)return 0;const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+function pearson(xs,ys){const n=xs.length;if(n<3)return 0;const mx=avg(xs),my=avg(ys);let a=0,b=0,c=0;for(let i=0;i<n;i++){const dx=xs[i]-mx,dy=ys[i]-my;a+=dx*dy;b+=dx*dx;c+=dy*dy}return b&&c?a/Math.sqrt(b*c):0}
+function recStats(ts){const rated=ts.filter(t=>+t.taste>0),chron=[...ts].sort((a,b)=>(a.date+a.id).localeCompare(b.date+b.id));
+  const fi=chron.findIndex(t=>+t.taste>=4);
+  const m=k=>{const v=rated.filter(t=>+t[k]>0).map(t=>+t[k]);return v.length?avg(v):0};
+  return{n:ts.length,r:rated.length,avg:avg(rated.map(t=>+t.taste)),best:rated.length?Math.max(...rated.map(t=>+t.taste)):0,
+    good:rated.length?rated.filter(t=>+t.taste>=4).length/rated.length:0,first:fi<0?0:fi+1,stars:ts.filter(t=>t.star).length,b:m('bitter'),s:m('sour'),k:m('body'),rated}}
+/* Farbe: eine Akzent-Rampe, hell (1) → kräftig (5) */
+const heat=v=>{if(!v)return'';const p=Math.round(10+(Math.min(5,Math.max(1,v))-1)/4*80);return `background:color-mix(in srgb,var(--acc) ${p}%,var(--card));color:${p>50?'#fff':'var(--ink)'}`};
+const f1=v=>v?v.toFixed(1).replace('.',','):'–';
+function renderStats(){
+  const keys=[...new Set(S.trials.map(tKey))];
+  if(!keys.length){$('#bibStats').innerHTML='<div class="empty">Noch keine Versuche – die Statistik füllt sich mit jedem bewerteten Versuch.</div>';return}
+  const all=keys.map(k=>{const ts=S.trials.filter(t=>tKey(t)===k);return{k,ts,st:recStats(ts)}}).sort((a,b)=>b.st.avg-a.st.avg||b.st.n-a.st.n);
+  if(!keys.includes(statKey)){const c=cur(),ck=c?S.roast+'|'+c.id:'';statKey=keys.includes(ck)?ck:(all.find(x=>x.k.startsWith(S.roast+'|'))||all[0]).k}
+  const ov=`<div class="stbox"><h3>Alle Rezepte im Vergleich</h3><p class="hint">Ø = Gesamtnote der bewerteten Versuche. „Bis gut“ = der wievielte Versuch zum ersten Mal 4/5 oder besser war – je kleiner, desto schneller gelingt das Rezept. Zeile antippen für Details.</p>
+    <div class="scroll"><table class="ovt"><thead><tr><th>Rezept</th><th>n</th><th>Ø</th><th class="wd">Beste</th><th>≥ 4</th><th>Bis gut</th><th class="wd">B / S / K</th></tr></thead><tbody>
+    ${all.map(x=>{const t=x.ts[0],st=x.st;return `<tr data-srec="${esc(x.k)}"><td><b>${esc(tName(t))}</b><div class="hint">${esc(RN(tRoast(t)))}</div></td><td class="n">${st.n}</td><td class="n"><span class="hc" style="${heat(st.avg)}">${f1(st.avg)}</span></td><td class="n wd">${st.best||'–'}</td><td class="n">${st.r?Math.round(st.good*100)+' %':'–'}</td><td class="n">${st.first?st.first+'.':'–'}</td><td class="n wd">${f1(st.b)} / ${f1(st.s)} / ${f1(st.k)}</td></tr>`}).join('')}
+    </tbody></table></div><div class="legend"><span>Ø 1</span><i style="background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 10%,var(--card)),var(--acc))"></i><span>5</span></div></div>`;
+  const cur_=all.find(x=>x.k===statKey);
+  $('#bibStats').innerHTML=ov+`<div class="stbox"><label>Rezept im Detail<select id="sRec">${all.map(x=>`<option value="${esc(x.k)}" ${x.k===statKey?'selected':''}>${esc(tName(x.ts[0]))} · ${esc(RN(tRoast(x.ts[0])))}</option>`).join('')}</select></label>${recDetail(cur_)}</div>`}
+function recDetail(x){const st=x.st,rated=st.rated;
+  let h=`<div class="kpis"><div><b>${st.n}</b><span>Versuche (${st.r} bewertet)</span></div><div><b>${f1(st.avg)}</b><span>Ø Gesamt</span></div><div><b>${st.best||'–'}</b><span>Beste Note</span></div><div><b>${st.r?Math.round(st.good*100)+' %':'–'}</b><span>4/5 oder besser</span></div><div><b>${st.first?st.first+'.':'–'}</b><span>Versuch erstmals ≥ 4</span></div><div><b>${st.stars}</b><span>★ Favoriten</span></div></div>`;
+  if(rated.length<2)return h+'<p class="hint">Ab zwei bewerteten Versuchen erscheinen hier Matrix, Tendenzen und Sweet Spot.</p>';
+  /* Sweet Spot */
+  const top=rated.filter(t=>+t.taste>=4),base=top.length?top:rated.filter(t=>+t.taste===st.best);
+  const sw=VARS.map(v=>{const vals=base.map(v.get).filter(x=>x>0);return vals.length?v.l.replace(/ \(.*\)/,'')+' <b>'+esc(v.fmt(bucket(median(vals),v.st)))+'</b>':''}).filter(Boolean);
+  const bestT=[...rated].sort((a,b)=>b.taste-a.taste||byDate(a,b))[0];
+  h+=`<div class="sweet">${top.length?`Sweet Spot aus ${top.length} guten Versuch${top.length>1?'en':''} (≥ 4/5)`:'Bisher bester Bereich'}: ${sw.join(' · ')}<div style="margin-top:6px"><button class="btn sm pri" data-tcopy="${esc(bestT.id)}">Besten Versuch laden (${bestT.taste}/5)</button></div></div>`;
+  /* Tendenzen */
+  const tl=[];
+  for(const v of VARS){const pts=rated.map(t=>[v.get(t),t]).filter(p=>p[0]>0);if(pts.length<3||new Set(pts.map(p=>p[0])).size<2)continue;
+    for(const [m,lab,goodUp] of [['taste','besser',1],['bitter','bitterer',0],['sour','saurer',0]]){
+      const pp=pts.filter(p=>+p[1][m]>0);if(pp.length<3)continue;const r=pearson(pp.map(p=>p[0]),pp.map(p=>+p[1][m]));if(Math.abs(r)<0.3)continue;
+      const str=Math.abs(r)>=0.7?'stark':Math.abs(r)>=0.5?'deutlich':'leicht';
+      const dir=r>0?v.hi:v.lo,word=m==='taste'?(r>0?v.hi:v.lo)+' → besser':dir+' → '+lab;
+      tl.push({a:Math.abs(r)+(m==='taste'?1:0),t:`<b>${esc(word)}</b> <small>(${v.l.replace(/ \(.*\)/,'')}, ${str}, r = ${r.toFixed(2).replace('.',',')}, n = ${pp.length})</small>`})}}
+  tl.sort((a,b)=>b.a-a.a);
+  h+='<h3 style="margin-top:8px">Tendenzen</h3>'+(tl.length?`<ul class="tend">${tl.slice(0,6).map(x=>'<li>'+x.t+'</li>').join('')}</ul><p class="hint">Zusammenhang, kein Beweis – je mehr Versuche, desto verlässlicher. Am aussagekräftigsten, wenn pro Versuch nur eine Variable geändert wird.</p>`:'<p class="hint">Noch keine klare Tendenz. Variiere eine Variable über mindestens drei bewertete Versuche.</p>');
+  /* Variablen-Matrix */
+  h+='<h3 style="margin-top:14px">Matrix: Ø Gesamt je Einstellung</h3><div class="legend"><span>Ø 1</span><i style="background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 10%,var(--card)),var(--acc))"></i><span>5</span><span>· Rahmen = bester Wert</span></div>';
+  const constant=[];
+  for(const v of VARS){const m=new Map();rated.forEach(t=>{const x=v.get(t);if(!(x>0))return;const b=bucket(x,v.st);if(!m.has(b))m.set(b,[]);m.get(b).push(t)});
+    if(!m.size)continue;if(m.size===1){constant.push(v.l.replace(/ \(.*\)/,'')+' '+v.fmt([...m.keys()][0]));continue}const cells=[...m].sort((a,b)=>a[0]-b[0]).map(([b,ts])=>({b,ts,a:avg(ts.map(t=>+t.taste))}));const mx=Math.max(...cells.map(c=>c.a));
+    h+=`<div class="vrow"><h4>${v.l}</h4><div class="cells">${cells.map(c=>`<div class="cell ${cells.length>1&&c.a===mx?'best':''}" style="${heat(c.a)}" title="${esc(v.fmt(c.b))}: Ø ${f1(c.a)} aus ${c.ts.length} · B/S/K ${f1(avg(c.ts.filter(t=>+t.bitter).map(t=>+t.bitter)))}/${f1(avg(c.ts.filter(t=>+t.sour).map(t=>+t.sour)))}/${f1(avg(c.ts.filter(t=>+t.body).map(t=>+t.body)))}"><span class="bk">${esc(v.fmt(c.b))}</span><b>${f1(c.a)}</b><span class="cn">n=${c.ts.length}</span></div>`).join('')}</div></div>`}
+  if(constant.length)h+=`<p class="hint">Bisher nicht variiert: ${esc(constant.join(' · '))}</p>`;
+  /* 2D: Mahlgrad × Temperatur */
+  const vc=VARS[0],vt=VARS[1],pts=rated.map(t=>[bucket(vc.get(t),vc.st),bucket(vt.get(t),vt.st),t]).filter(p=>p[0]>0&&p[1]>0);
+  const cs=[...new Set(pts.map(p=>p[0]))].sort((a,b)=>a-b),tsx=[...new Set(pts.map(p=>p[1]))].sort((a,b)=>b-a);
+  if(cs.length>1&&tsx.length>1){h+=`<h3 style="margin-top:14px">Mahlgrad × Temperatur</h3><div class="scroll"><table class="mx"><thead><tr><th></th>${cs.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${tsx.map(T=>`<tr><th>${T}°</th>${cs.map(c=>{const q=pts.filter(p=>p[0]===c&&p[1]===T);if(!q.length)return'<td class="e">·</td>';const a=avg(q.map(p=>+p[2].taste));return `<td style="${heat(a)}" title="${c} Klicks, ${T}°: Ø ${f1(a)} aus ${q.length}">${f1(a)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div><p class="hint">Spalten = Klicks (links feiner), Zeilen = Temperatur. · = noch nicht probiert.</p>`}
+  return h}
+function renderBib(){document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===bibTab);b.setAttribute('aria-selected',b.dataset.tab===bibTab)});
+  $('#bibList').hidden=bibTab!=='list';$('#bibStats').hidden=bibTab!=='stats';if(bibTab==='list')renderBibList();else renderStats()}
+function route(){const bib=location.hash==='#bib';if(bib&&$('#bib').hidden)statKey='';$('#bib').hidden=!bib;document.querySelectorAll('.mainv').forEach(e=>e.hidden=bib);if(bib)renderBib();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;if(g.dataset.go==='bib'){if(location.hash!=='#bib')location.hash='bib'}else{if(location.hash==='#bib')history.back()}});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;bibTab=b.dataset.tab;renderBib()});
+['#fRoast','#fRec'].forEach(id=>$(id).addEventListener('change',renderBibList));
+$('#fStar').addEventListener('click',()=>{fStar=!fStar;renderBibList()});
+$('#bibStats').addEventListener('change',e=>{if(e.target.id==='sRec'){statKey=e.target.value;renderStats()}});
+$('#bib').addEventListener('click',e=>{const b=e.target.closest('[data-srec]');if(!b)return;statKey=b.dataset.srec;bibTab='stats';renderBib();setTimeout(()=>{const x=$('#sRec');x&&x.closest('.stbox').scrollIntoView({behavior:'smooth',block:'start'})},30)});
 function renderRoast(){const c=ROASTS.find(r=>r.k===S.roast);
   $('#roast').innerHTML=ROASTS.map(r=>`<button type="button" role="radio" aria-checked="${r.k===S.roast}" data-roast="${r.k}" class="${r.k===S.roast?'on':''}"><i style="background:${r.c}"></i><b>${r.n}</b><span>Röstgrad ${r.sc}</span></button>`).join('');
   $('#rInfo').textContent=c.d;$('#rBtn').innerHTML=`<i style="background:${c.c}"></i>${c.n} <span aria-hidden="true">▾</span>`;$('#rBtn').setAttribute('aria-label','Röstgrad: '+c.n+' – ändern')}
@@ -482,7 +648,7 @@ $('#rBtn').addEventListener('click',()=>$('#rd').showModal());
 function setRoast(k){if(!S.profiles[k]||k===S.roast)return;if(sw.state==='run'||sw.state==='press')return;S.roast=k;swReset(true);save();render();if($('#rd').open)$('#rd').close()}
 $('#roast').addEventListener('click',e=>{const b=e.target.closest('[data-roast]');if(b)setRoast(b.dataset.roast)});
 $('#roast').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=ROASTS.findIndex(r=>r.k===S.roast),n=ROASTS[(i+(e.key==='ArrowRight'?1:ROASTS.length-1))%ROASTS.length];setRoast(n.k);$('#roast [data-roast="'+n.k+'"]').focus()});
-function render(){renderRoast();renderChips();renderBrew();renderFilter();renderTrials()}
+function render(){renderRoast();renderChips();renderBrew();renderTrials()}
 
 $('#recChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='addRec')return openDlg(null,'Neues Grundrezept');
@@ -528,6 +694,7 @@ $('#brew').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
     D().mods={};save();renderChips();renderBrew();return}
   if(b.closest('.rate')){const k=b.closest('.rate').dataset.k,n=+b.dataset.n,rt=D().rates;rt[k]=rt[k]===n?0:n;rateUI();save();return}
   if(b.id==='tSave')return saveTrial();
+  if(b.id==='tStar'){const dd=D();dd.star=!dd.star;b.textContent=dd.star?'★':'☆';b.setAttribute('aria-pressed',dd.star);save();return}
   if(b.id==='swStart')return swStart();if(b.id==='swPress')return swPress();if(b.id==='swStop')return swStop();if(b.id==='swReset')return swReset();
   if(d.edit)return openDlg(R().find(x=>x.id===d.edit),'Grundrezept bearbeiten');
   if(d.dup){const r=R().find(x=>x.id===d.dup);const n={...structuredClone(r),id:uid(),name:r.name+' (Kopie)'};R().splice(R().indexOf(r)+1,0,n);S.sel[S.roast]=n.id;save();render();return}
@@ -543,15 +710,16 @@ function saveTrial(){const r=cur();if(!r)return;const d=D(),mods=KEYS.filter(isM
   S.trials.push({id:uid(),roast:S.roast,date:$('#tDate').value||today(),recipeId:r.id,recipeName:r.name,
     coffee:String(eff(r,'coffee')),water:String(eff(r,'water')),temp:String(eff(r,'temp')),clicks:String(eff(r,'clicks')),time:String(eff(r,'time')),method:String(eff(r,'method')),
     timeMeas:meas.time||'',press:meas.press||'',milkMl:mk?mk.ml:'',milkType:mk?mk.type:'',mods,std,
-    taste:d.rates.taste,bitter:d.rates.bitter,sour:d.rates.sour,body:d.rates.body,note:$('#tNote').value.trim(),next:$('#tNext').value.trim()});
+    taste:d.rates.taste,bitter:d.rates.bitter,sour:d.rates.sour,body:d.rates.body,note:$('#tNote').value.trim(),next:$('#tNext').value.trim(),star:!!d.star});
+  const wasStar=!!d.star;d.star=false;
   /* Änderungen bleiben für den nächsten Versuch stehen, Bewertung und Notizen werden geleert */
   d.rates={taste:0,bitter:0,sour:0,body:0};d.note='';d.next='';d.date='';
   swReset(true);save();renderBrew();renderTrials();
-  const b=$('#tSave');b.textContent='Gespeichert ✓';setTimeout(()=>{if(b.isConnected)b.textContent='Versuch speichern'},1600);
+  const b=$('#tSave');b.textContent=wasStar?'★ Favorit gespeichert':'In Bibliothek gespeichert ✓';setTimeout(()=>{if(b.isConnected)b.textContent='Versuch speichern'},1800);
 }
-$('#flt').addEventListener('change',renderTrials);
 
-$('#trials').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tdel],[data-tcopy],[data-star]');if(!b)return;
+  if(b.dataset.star){const t=S.trials.find(x=>x.id===b.dataset.star);if(!t)return;t.star=!t.star;save();renderTrials();return}
   if(b.dataset.tdel){const t=S.trials.find(x=>x.id===b.dataset.tdel);if(!t)return;
     if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Sicher?';setTimeout(()=>{b.dataset.arm='';b.textContent='Löschen'},2500);return}
     S.trials=S.trials.filter(x=>x!==t);save();renderTrials()}
@@ -563,7 +731,8 @@ $('#trials').addEventListener('click',e=>{const b=e.target.closest('button');if(
     for(const k of Object.keys(TL)){const v=t[k];if(v===undefined||v==='')continue;
       if(Array.isArray(t.mods)?t.mods.includes(k):(String(v)!==String(r[k])&&String(v)!==firstNum(r[k])))d.mods[k]=String(v)}
     if(t.milkMl&&+t.milkMl>0)d.mods.milk={ml:String(t.milkMl),type:t.milkType||'Warm'};
-    swReset(true);save();render();$('#brew').scrollIntoView({behavior:'smooth',block:'start'})}
+    swReset(true);save();render();
+    const go=()=>$('#brew').scrollIntoView({behavior:'smooth',block:'start'});if(location.hash==='#bib'){history.back();setTimeout(go,120)}else go()}
 });
 
 function openDlg(r,title){editId=r?r.id:null;$('#rfTitle').textContent=title;r=r||{};
@@ -626,7 +795,7 @@ $('#imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)re
   try{const d=JSON.parse(await f.text());if(!valid(d))throw 0;S=mig(d);save();render();setStat('Import übernommen','ok')}catch(err){setStat('Datei ist kein gültiges Logbuch','loc')}
   e.target.value=''});
 
-render();setSum();
+render();setSum();route();
 
 if(!IN_ART){
   setStat('Auf diesem Gerät gespeichert','ok');
